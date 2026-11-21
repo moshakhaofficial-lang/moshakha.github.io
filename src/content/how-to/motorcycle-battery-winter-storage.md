@@ -25,7 +25,9 @@ steps:
     text: "Look at the maintainer's status light every few weeks to confirm it is in float or maintenance mode, and that connections are clean and tight."
   - name: "Before the first ride, check the terminals"
     text: "In spring, disconnect the maintainer, check the terminals are clean and tight, and start the bike. If it struggles even after a full charge, the battery may be near the end of its life."
+recommended: "guides/best-motorcycle-battery-tenders"
 related:
+  - "guides/best-motorcycle-battery-tenders"
   - "blog/motorcycle-phone-mount-vibration"
   - "blog/car-battery-when-to-replace"
 faq:
@@ -71,6 +73,6 @@ maintainer through a pigtail lead fitted to the terminals, which makes connectin
 ten-second job all season. If there's no power where the bike lives, take the battery out and
 keep it on a maintainer somewhere cool and dry.
 
-We'll add specific maintainer recommendations to this page as our motorcycle buying guides
-grow. The same storage logic applies to cars; see
+For specific maintainers, see our
+[best motorcycle battery tenders](/guides/best-motorcycle-battery-tenders/) guide. The same storage logic applies to cars; see
 [when to replace a car battery](/blog/car-battery-when-to-replace/).

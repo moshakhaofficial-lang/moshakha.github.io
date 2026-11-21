@@ -354,5 +354,37 @@
  "pre-rinse-sequence": {
   "title": "The pre-rinse, done properly",
   "sub": "It removes the loose grit that causes swirl marks before your mitt touches the paint"
+ },
+ "carplay-adapter-requirement": {
+  "title": "Wireless CarPlay needs a wired car first",
+  "sub": "The adapter converts the connection. It cannot add the feature, and it adds two delay points"
+ },
+ "obd2-what-scanners-read": {
+  "title": "What an OBD2 scanner actually reads",
+  "sub": "Every scanner reads engine codes. ABS, airbag and transmission depend on the tool"
+ },
+ "car-charger-watt-split": {
+  "title": "Charger watts: the box vs each port",
+  "sub": "The total is a ceiling shared across ports, not what one device gets"
+ },
+ "bike-rack-weight-limits": {
+  "title": "Bike rack limits: more than the bike count",
+  "sub": "Per-bike limit, total limit and hitch tongue weight decide what it can carry"
+ },
+ "motorcycle-mount-damping": {
+  "title": "Why a motorcycle mount needs damping",
+  "sub": "A tight grip stops the phone falling. It does not stop engine vibration reaching it"
+ },
+ "battery-maintainer-vs-trickle": {
+  "title": "Trickle charger vs smart maintainer",
+  "sub": "Over weeks of storage, what the charger does at full matters more than its amps"
+ },
+ "bike-light-beam-cutoff": {
+  "title": "Same lumens, two very different beams",
+  "sub": "Beam shape decides how much light lands on the road, not the lumen number"
+ },
+ "trainer-types-compared": {
+  "title": "Wheel-on vs direct-drive trainers",
+  "sub": "Where the tire sits changes accuracy, wear and noise more than maximum watts do"
  }
 }

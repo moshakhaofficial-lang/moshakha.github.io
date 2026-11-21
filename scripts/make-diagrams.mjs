@@ -1182,6 +1182,273 @@ diagrams['pre-rinse-sequence'] = steps(
   ],
 );
 
+/* ---------- Batch: Nov 2026 buying guides (headline spec is the wrong one) ---------- */
+{
+  // Small local helpers for this batch; mechanism drawings only, no figures or products.
+  const t = (x, y, s, size, fill, o = {}) =>
+    `<text x="${x}" y="${y}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''} font-family="${F}" font-size="${size}"${o.bold ? ' font-weight="700"' : ''}${o.ls ? ` letter-spacing="${o.ls}"` : ''} fill="${fill}">${s}</text>`;
+  const lines = (arr, x, y, size, fill, anchor, lh = 1.45) =>
+    arr.map((l, i) => t(x, y + i * size * lh, l, size, fill, { anchor })).join('');
+  const box = (x, y, w, h, o = {}) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx ?? 12}" fill="${o.fill ?? C.card}" stroke="${o.stroke ?? C.line}" stroke-width="${o.sw ?? 2}"${o.dash ? ' stroke-dasharray="8 6"' : ''}/>`;
+  const arrowR = (x1, x2, y, color, dash) =>
+    `<line x1="${x1}" y1="${y}" x2="${x2 - 10}" y2="${y}" stroke="${color}" stroke-width="3"${dash ? ' stroke-dasharray="8 6"' : ''}/>
+     <polygon points="${x2},${y} ${x2 - 14},${y - 8} ${x2 - 14},${y + 8}" fill="${color}"/>`;
+  const badge = (cx, cy, n) =>
+    `<circle cx="${cx}" cy="${cy}" r="15" fill="${C.brand}"/>${t(cx, cy + 6, n, 17, '#fff', { anchor: 'middle', bold: 1 })}`;
+  const dot = (x, y, color) => `<circle cx="${x}" cy="${y}" r="4" fill="${color}"/>`;
+  const zig = (x1, x2, y, amp, n, color) => {
+    const step = (x2 - x1) / n;
+    let p = `${x1},${y}`;
+    for (let i = 1; i <= n; i++) p += ` ${(x1 + i * step - step / 2).toFixed(1)},${y + (i % 2 ? -amp : amp)}`;
+    p += ` ${x2},${y}`;
+    return `<polyline points="${p}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  };
+
+  /* 1. CarPlay adapter requirement */
+  {
+    let b = '';
+    const node = (x, w, label, sub, o = {}) =>
+      box(x, 150, w, 130, { stroke: o.stroke, fill: o.fill, sw: o.sw }) +
+      t(x + w / 2, 196, label, 22, o.color ?? C.ink, { bold: 1, anchor: 'middle' }) +
+      lines(sub, x + w / 2, 230, 16, C.ink2, 'middle');
+    b += node(56, 200, 'Phone', ['Wireless CarPlay /', 'Android Auto']);
+    b += node(456, 200, 'Adapter', ['Plugs into the', "car's USB port"]);
+    b += node(776, 368, 'Car head unit', ['Must already have factory', 'WIRED CarPlay / Android Auto'], { stroke: C.brand, fill: C.brandLight, sw: 2.5, color: C.brand });
+    b += arrowR(270, 446, 225, C.ink3, true);
+    b += lines(['Bluetooth pairs,', 'then Wi-Fi'], 356, 176, 16, C.ink3, 'middle', 1.2);
+    b += arrowR(670, 766, 225, C.ink2, false);
+    b += t(718, 202, 'USB', 16, C.ink2, { anchor: 'middle', bold: 1 });
+    b += badge(356, 262, 1) + badge(640, 150, 2);
+    const card = (x, n, head, desc) =>
+      box(x, 320, 530, 140) + badge(x + 34, 358, n) +
+      t(x + 62, 365, head, 20, C.ink, { bold: 1 }) + wrap(desc, x + 24, 405, 48, 17, C.ink2);
+    b += card(56, 1, 'Delay point: the wireless link', 'It runs over Wi-Fi. Nearby hotspots, cell towers and dashcams can cause dropouts.');
+    b += card(614, 2, 'Delay point: startup every drive', 'The dongle boots, pairs by Bluetooth, then brings up Wi-Fi before the screen appears.');
+    b += box(56, 490, 1088, 96, { fill: C.badBg, stroke: C.bad });
+    b += t(86, 530, 'No factory wired CarPlay or Android Auto in the car?', 21, C.bad, { bold: 1 });
+    b += t(86, 560, 'The adapter has nothing to convert. Check this before you read the compatibility list.', 17, C.ink2);
+    diagrams['carplay-adapter-requirement'] = frame(
+      'Wireless CarPlay needs a wired car first',
+      'The adapter converts the connection. It cannot add the feature, and it adds two delay points',
+      b);
+  }
+
+  /* 2. OBD2 what scanners read */
+  {
+    let b = '';
+    const panel = (x, color, bg, head, items, foot) => {
+      let s = box(x, 150, 530, 250, { stroke: color, sw: 2.5 }) +
+        `<rect x="${x}" y="150" width="530" height="52" rx="12" fill="${bg}"/><rect x="${x}" y="190" width="530" height="12" fill="${bg}"/>` +
+        t(x + 26, 184, head, 21, color, { bold: 1 });
+      items.forEach((it, i) => { s += dot(x + 34, 240 + i * 38 - 5, color) + t(x + 52, 240 + i * 38, it, 18, C.ink); });
+      s += t(x + 26, 384, foot, 16, C.ink3);
+      return s;
+    };
+    b += panel(56, C.good, C.goodBg, 'Every scanner reads', ['Engine and emissions (P) codes', 'Freeze frame', 'Readiness monitors', 'Basic live data'], 'A standard, so cheap and costly tools match');
+    b += panel(614, C.ink3, '#f1f0ec', 'Only some scanners read', ['ABS', 'Airbag (SRS)', 'Transmission', 'Body modules'], 'Maker-specific. Check the listing');
+    const chip = (i, label, o = {}) => {
+      const x = 56 + i * 224;
+      return box(x, 450, 190, 70, { fill: o.fill, stroke: o.stroke }) + lines(label, x + 95, 480, 16, o.color ?? C.ink, 'middle', 1.3);
+    };
+    b += chip(0, ['Fault is', 'present']) + chip(1, ['Code set,', 'light comes on']) + chip(2, ['Code', 'is cleared'], { stroke: C.brand }) +
+      chip(3, ['Light', 'goes off']) + chip(4, ['Cause remains:', 'code returns'], { fill: C.badBg, stroke: C.bad, color: C.bad });
+    for (let i = 0; i < 4; i++) b += arrowR(250 + i * 224, 276 + i * 224, 485, C.ink3, false);
+    b += t(56, 562, 'Clearing a code turns the light off. It does not repair the fault.', 19, C.ink, { bold: 1 });
+    diagrams['obd2-what-scanners-read'] = frame(
+      'What an OBD2 scanner actually reads',
+      'Every scanner reads engine codes. ABS, airbag and transmission depend on the tool',
+      b);
+  }
+
+  /* 3. Car charger watt split */
+  {
+    let b = '';
+    b += t(722, 158, 'TOTAL ON THE BOX: THE CEILING FOR ALL PORTS TOGETHER', 15, C.ink3, { anchor: 'middle', bold: 1, ls: 1.2 });
+    b += `<path d="M300 182 V170 H1144 V182" fill="none" stroke="${C.ink3}" stroke-width="2"/>`;
+    const row = (y, label, segs) => {
+      let s = t(56, y + 35, label, 19, C.ink, { bold: 1 }) + box(300, y, 844, 56, { dash: true, stroke: C.ink3, rx: 8, fill: 'none' });
+      let x = 300;
+      segs.forEach(([w, text, fill]) => { s += `<rect x="${x}" y="${y}" width="${w}" height="56" rx="8" fill="${fill}"/>` + t(x + w / 2, y + 35, text, 18, '#fff', { anchor: 'middle', bold: 1 }); x += w + 4; });
+      return s;
+    };
+    b += row(196, 'One port in use', [[580, 'Port 1 alone', C.brand]]);
+    b += row(276, 'Two ports in use', [[410, 'Port 1', C.brand], [370, 'Port 2', C.accent]]);
+    b += t(56, 372, "Your phone sees its own port's output, never the total on the box.", 18, C.ink);
+    b += t(56, 398, 'Many dual-port chargers let Port 1 drop once a second device is plugged in.', 18, C.ink2);
+    const card = (x, color, bg, head, items) => {
+      let s = box(x, 428, 530, 160, { stroke: color, sw: 2.5 }) +
+        `<rect x="${x}" y="428" width="530" height="46" rx="12" fill="${bg}"/><rect x="${x}" y="462" width="530" height="12" fill="${bg}"/>` +
+        t(x + 26, 459, head, 20, color, { bold: 1 });
+      let y = 505;
+      items.forEach(it => { s += dot(x + 34, y - 5, color) + wrap(it, x + 52, y, 44, 17, C.ink2); y += 52; });
+      return s;
+    };
+    b += card(56, C.good, C.goodBg, 'Look for', ['Watts stated on each USB-C port', 'Output that holds with both ports on']);
+    b += card(614, C.bad, C.badBg, 'If the listing does not say', ['Assume the output splits', 'The total is a ceiling, not your share']);
+    diagrams['car-charger-watt-split'] = frame(
+      'Charger watts: the box vs each port',
+      'The total is a ceiling shared across ports, not what one device gets',
+      b);
+  }
+
+  /* 4. Bike rack weight limits */
+  {
+    let b = '';
+    b += box(56, 150, 510, 420);
+    b += t(82, 190, 'Four positions is not four bikes', 20, C.ink, { bold: 1 });
+    b += wrap('A 4-bike rack still has one weight limit per bike.', 82, 218, 42, 17, C.ink2);
+    const base = 520, limit = 390;
+    b += `<line x1="82" y1="${limit}" x2="540" y2="${limit}" stroke="${C.ink}" stroke-width="2.5" stroke-dasharray="8 6"/>`;
+    b += t(82, limit - 10, 'Per-bike limit', 16, C.ink, { bold: 1 });
+    b += `<rect x="140" y="${base - 110}" width="130" height="110" rx="6" fill="${C.good}"/>`;
+    b += `<rect x="360" y="${base - 200}" width="130" height="200" rx="6" fill="${C.bad}"/>`;
+    b += `<line x1="82" y1="${base}" x2="540" y2="${base}" stroke="${C.ink2}" stroke-width="3"/>`;
+    b += t(205, base + 28, 'Lighter bike', 17, C.ink2, { anchor: 'middle' });
+    b += t(425, base + 28, 'E-bike', 17, C.ink2, { anchor: 'middle' });
+    b += t(425, base - 212, 'Over the limit', 16, C.bad, { anchor: 'middle', bold: 1 });
+    const rows = [
+      ['Per-bike limit', 'The binding figure. Compare it with what your bike weighs.', true],
+      ['Total rack limit', 'All the bikes together must stay under it too.', false],
+      ['Hitch tongue weight', "Your vehicle's rating. The rack and bikes count against it.", false],
+    ];
+    rows.forEach(([head, desc, hi], i) => {
+      const y = 150 + i * 140;
+      b += box(610, y, 534, 130, { fill: hi ? C.brandLight : C.card, stroke: hi ? C.brand : C.line }) + badge(648, y + 65, i + 1) +
+        t(684, y + 50, head, 21, hi ? C.brand : C.ink, { bold: 1 }) + wrap(desc, 684, y + 80, 40, 17, C.ink2);
+    });
+    diagrams['bike-rack-weight-limits'] = frame(
+      'Bike rack limits: more than the bike count',
+      'Per-bike limit, total limit and hitch tongue weight decide what it can carry',
+      b);
+  }
+
+  /* 5. Motorcycle mount damping */
+  {
+    let b = '';
+    const lane = (y, head, color, damped) => {
+      let s = box(56, y, 1088, 170, { stroke: color, sw: 2.5 }) + t(80, y + 36, head, 20, color, { bold: 1 });
+      const xs = [0, 1, 2, 3].map(i => 80 + i * 292), w = 170, by = y + 56;
+      const names = ['Engine', 'Handlebars', damped ? 'Mount + damper' : 'Mount', 'Phone'];
+      names.forEach((n, i) => {
+        const special = damped && i === 2;
+        s += box(xs[i], by, w, 56, { fill: special ? C.goodBg : C.card, stroke: special ? C.good : C.line }) +
+          t(xs[i] + w / 2, by + 35, n, 18, special ? C.good : C.ink, { anchor: 'middle', bold: 1 });
+      });
+      for (let i = 0; i < 3; i++) {
+        const amp = damped && i === 2 ? 3 : 14;
+        s += zig(xs[i] + w + 10, xs[i + 1] - 10, by + 28, amp, damped && i === 2 ? 4 : 5, damped && i === 2 ? C.good : C.bad);
+      }
+      s += t(1120, y + 150, damped ? 'Much less vibration reaches the camera' : 'Full vibration reaches the camera', 16, color, { anchor: 'end', bold: 1 });
+      return s;
+    };
+    b += lane(150, 'Rigid mount, no damper', C.bad, false);
+    b += lane(336, 'Mount with a damper', C.good, true);
+    b += box(56, 524, 1088, 64, { fill: C.brandLight, stroke: C.brand });
+    b += t(80, 562, 'At risk: the phone camera’s optical stabilization and autofocus. Grip stops drops, not vibration.', 18, C.ink, { bold: 1 });
+    diagrams['motorcycle-mount-damping'] = frame(
+      'Why a motorcycle mount needs damping',
+      'A tight grip stops the phone falling. It does not stop engine vibration reaching it',
+      b);
+  }
+
+  /* 6. Battery maintainer vs trickle */
+  {
+    let b = '';
+    const X0 = 270, X1 = 1130;
+    b += box(56, 150, 1088, 178, { stroke: C.bad, sw: 2.5 }) + box(56, 342, 1088, 178, { stroke: C.good, sw: 2.5 });
+    b += t(80, 190, 'Trickle charger', 20, C.bad, { bold: 1 }) + lines(['Fixed small current,', 'always on'], 80, 218, 16, C.ink2, undefined);
+    b += `<line x1="${X0}" y1="250" x2="${X1}" y2="250" stroke="${C.bad}" stroke-width="5"/>`;
+    b += t(X0, 232, 'Same current, week after week, even when the battery is full', 17, C.ink);
+    b += t(X0, 292, 'Nothing steps it down once the battery is topped up', 17, C.ink2);
+    b += t(80, 382, 'Smart maintainer', 20, C.good, { bold: 1 }) + lines(['Charge, then float,', 'then top up as needed'], 80, 410, 16, C.ink2, undefined);
+    b += `<path d="M${X0} 480 L${X0 + 20} 396 H${X0 + 150} L${X0 + 170} 480 H${X0 + 360} L${X0 + 368} 450 H${X0 + 412} L${X0 + 420} 480 H${X0 + 620} L${X0 + 628} 450 H${X0 + 672} L${X0 + 680} 480 H${X1 - X0 + X0}" fill="none" stroke="${C.good}" stroke-width="5" stroke-linejoin="round"/>`;
+    b += t(X0 + 85, 386, 'Charge', 16, C.good, { anchor: 'middle', bold: 1 });
+    b += t(X0 + 265, 506, 'Float: holds a safe level', 16, C.ink2, { anchor: 'middle' });
+    b += t(X0 + 390, 438, 'Top-up', 16, C.good, { anchor: 'middle', bold: 1 });
+    b += t(X0 + 650, 438, 'Top-up', 16, C.good, { anchor: 'middle', bold: 1 });
+    b += t(X0 + 520, 506, 'Float', 16, C.ink2, { anchor: 'middle' });
+    b += t(X0 + 780, 506, 'Float', 16, C.ink2, { anchor: 'middle' });
+    b += `<line x1="${X0}" y1="546" x2="${X1}" y2="546" stroke="${C.ink3}" stroke-width="2"/>`;
+    ['Start', 'Week 1', 'Week 2', 'Week 3', 'Week 4'].forEach((l, i) => {
+      const x = X0 + i * ((X1 - X0) / 4);
+      b += `<line x1="${x}" y1="540" x2="${x}" y2="552" stroke="${C.ink3}" stroke-width="2"/>` + t(x, 572, l, 15, C.ink3, { anchor: i === 4 ? 'end' : i === 0 ? 'start' : 'middle' });
+    });
+    b += t(56, 612, 'For a bike that sits for months, buy the cycle, not the amps.', 18, C.ink, { bold: 1 });
+    diagrams['battery-maintainer-vs-trickle'] = frame(
+      'Trickle charger vs smart maintainer',
+      'Over weeks of storage, what the charger does at full matters more than its amps',
+      b);
+  }
+
+  /* 7. Bike light beam cut-off */
+  {
+    let b = '';
+    const panel = (x, color, bg, head, cap, cut) => {
+      let s = box(x, 150, 530, 350, { stroke: color, sw: 2.5 }) +
+        `<rect x="${x}" y="150" width="530" height="52" rx="12" fill="${bg}"/><rect x="${x}" y="190" width="530" height="12" fill="${bg}"/>` +
+        t(x + 26, 184, head, 21, color, { bold: 1 });
+      const lx = x + 44, ly = 370, gy = 450, ex = x + 480;
+      const top = cut ? ly : 262;
+      s += `<polygon points="${lx + 8},${ly} ${ex - 24},${top} ${ex - 24},${gy} ${lx + 275},${gy}" fill="${C.brand}" opacity="0.28"/>`;
+      s += `<line x1="${x + 20}" y1="${gy}" x2="${x + 510}" y2="${gy}" stroke="${C.ink2}" stroke-width="3"/>`;
+      s += t(x + 506, gy - 10, 'Road', 15, C.ink3, { anchor: 'end' });
+      s += `<circle cx="${lx}" cy="${ly}" r="9" fill="${C.ink}"/>`;
+      // oncoming driver's eye, above the lamp height
+      s += `<ellipse cx="${ex}" cy="270" rx="20" ry="12" fill="#fff" stroke="${C.ink}" stroke-width="2.5"/><circle cx="${ex}" cy="270" r="6" fill="${C.ink}"/>`;
+      s += t(ex + 14, 240, 'Oncoming driver', 15, C.ink2, { anchor: 'end' });
+      s += t(x + 26, 482, cap, 17, color, { bold: 1 });
+      return s;
+    };
+    b += panel(56, C.bad, C.badBg, 'Unshaped round beam', 'Light goes up and into oncoming eyes', false);
+    b += panel(614, C.good, C.goodBg, 'Cut-off beam', 'Light stays on the road', true);
+    b += box(56, 520, 1088, 70);
+    b += `<line x1="600" y1="534" x2="600" y2="576" stroke="${C.line}" stroke-width="2"/>`;
+    b += t(80, 562, 'LUMENS', 14, C.brand, { bold: 1, ls: 1.2 }) + t(160, 562, 'Total light, in every direction', 17, C.ink);
+    b += t(624, 562, 'LUX', 14, C.brand, { bold: 1, ls: 1.2 }) + t(676, 562, 'Light that lands on the road', 17, C.ink);
+    diagrams['bike-light-beam-cutoff'] = frame(
+      'Same lumens, two very different beams',
+      'Beam shape decides how much light lands on the road, not the lumen number',
+      b);
+  }
+
+  /* 8. Trainer types compared */
+  {
+    let b = '';
+    const panel = (x, color, bg, head, drawing, note, rows) => {
+      let s = box(x, 150, 502, 420, { stroke: color, sw: 2.5 }) +
+        `<rect x="${x}" y="150" width="502" height="52" rx="12" fill="${bg}"/><rect x="${x}" y="190" width="502" height="12" fill="${bg}"/>` +
+        t(x + 26, 184, head, 21, color, { bold: 1 }) + drawing(x) + lines(note, x + 250, 258, 16, C.ink2, undefined);
+      rows.forEach(([k, v], i) => {
+        const y = 384 + i * 46;
+        s += t(x + 24, y, k, 13, color, { bold: 1, ls: 1.2 }) + t(x + 130, y, v, 17, C.ink);
+      });
+      return s;
+    };
+    const wheelOn = x => {
+      const cx = x + 130, cy = 262;
+      return `<circle cx="${cx}" cy="${cy}" r="46" fill="none" stroke="${C.ink2}" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="6" fill="${C.ink2}"/>` +
+        `<circle cx="${cx + 4}" cy="${cy + 58}" r="12" fill="${C.brand}"/><rect x="${cx - 50}" y="${cy + 70}" width="108" height="8" rx="3" fill="${C.ink3}"/>`;
+    };
+    const direct = x => {
+      const cx = x + 140, cy = 262;
+      return `<circle cx="${cx}" cy="${cy}" r="52" fill="none" stroke="${C.line}" stroke-width="3" stroke-dasharray="6 6"/>` +
+        `<circle cx="${x + 56}" cy="${cy + 20}" r="32" fill="none" stroke="${C.ink2}" stroke-width="5"/>` +
+        `<line x1="${x + 56}" y1="${cy - 12}" x2="${cx}" y2="${cy - 24}" stroke="${C.ink2}" stroke-width="3"/>` +
+        `<line x1="${x + 56}" y1="${cy + 52}" x2="${cx}" y2="${cy + 24}" stroke="${C.ink2}" stroke-width="3"/>` +
+        `<circle cx="${cx}" cy="${cy}" r="24" fill="${C.brand}"/><circle cx="${cx}" cy="${cy}" r="8" fill="#fff"/>`;
+    };
+    b += panel(56, C.ink3, '#f1f0ec', 'Wheel-on', wheelOn, ['Roller presses on', 'the rear tire'], [
+      ['FIT', 'Fits most bikes, no cassette'], ['ACCURACY', 'Tire contact adds variation'], ['TIRE WEAR', 'Wears the rear tire'], ['NOISE', 'Generally louder']]);
+    b += panel(642, C.brand, C.brandLight, 'Direct-drive', direct, ['Rear wheel removed,', 'chain runs on the', "trainer's cassette"], [
+      ['FIT', 'Needs matching axle and cassette'], ['ACCURACY', 'Measured without tire slip'], ['TIRE WEAR', 'None, the wheel is off'], ['NOISE', 'Generally quieter']]);
+    diagrams['trainer-types-compared'] = frame(
+      'Wheel-on vs direct-drive trainers',
+      'Where the tire sits changes accuracy, wear and noise more than maximum watts do',
+      b);
+  }
+}
+
 await mkdir(OUT, { recursive: true });
 /**
  * Diagrams are written twice. src/assets/images is what articles import, so Astro

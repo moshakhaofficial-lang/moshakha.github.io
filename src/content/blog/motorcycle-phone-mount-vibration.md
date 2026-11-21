@@ -5,7 +5,9 @@ targetKeyword: "motorcycle phone mount vibration"
 category: "motorcycle"
 publishDate: 2026-11-21
 author: "Moshakha Editorial"
+recommended: "guides/best-motorcycle-phone-mounts"
 related:
+  - "guides/best-motorcycle-phone-mounts"
   - "how-to/motorcycle-battery-winter-storage"
   - "blog/magsafe-car-mounts-and-phone-heat"
 faq:
@@ -57,5 +59,5 @@ Many riders skip the handlebar mount and use audio navigation through a helmet c
 with the phone in a pocket or tank bag. It keeps eyes on the road and the camera away from the
 worst vibration. A soft tank bag usually transmits less vibration than a rigid mount.
 
-We'll add motorcycle mount recommendations to this page as our motorcycle buying guides grow.
+For specific mounts with dampers, see our [best motorcycle phone mounts](/guides/best-motorcycle-phone-mounts/) guide.
 Putting the bike away for winter? See [how to keep a motorcycle battery alive over winter](/how-to/motorcycle-battery-winter-storage/).

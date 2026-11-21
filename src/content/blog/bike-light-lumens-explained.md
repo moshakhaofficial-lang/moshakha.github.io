@@ -5,7 +5,9 @@ targetKeyword: "bike light lumens explained"
 category: "cycling"
 publishDate: 2026-11-21
 author: "Moshakha Editorial"
+recommended: "guides/best-bike-lights"
 related:
+  - "guides/best-bike-lights"
   - "blog/indoor-bike-trainer-types"
 faq:
   - q: "How many lumens do I need for a bike light?"
@@ -67,5 +69,5 @@ Most riders need the first, and buy for the second.
 3. Check the mount fits your handlebar diameter.
 4. Ignore lumen figures above what your routes need; they cost battery and money.
 
-We'll add specific light recommendations to this page as our cycling buying guides grow. Riding
+For specific lights, see our [best bike lights](/guides/best-bike-lights/) guide. Riding
 indoors over the winter instead? See our guide to [indoor bike trainer types](/blog/indoor-bike-trainer-types/).

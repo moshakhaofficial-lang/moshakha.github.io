@@ -5,7 +5,9 @@ targetKeyword: "indoor bike trainer types"
 category: "cycling"
 publishDate: 2026-11-21
 author: "Moshakha Editorial"
+recommended: "guides/best-indoor-bike-trainers"
 related:
+  - "guides/best-indoor-bike-trainers"
   - "blog/bike-light-lumens-explained"
 faq:
   - q: "What is the difference between a wheel-on and a direct-drive trainer?"
@@ -62,5 +64,5 @@ pedaling, but take practice and don't suit hard structured efforts.
 3. Whether a cassette is included with a direct-drive trainer.
 4. Floor space and a mat: trainers move sweat and vibration into the floor.
 
-We'll add specific trainer recommendations here as our cycling buying guides grow. Riding
+For specific models, see our [best indoor bike trainers](/guides/best-indoor-bike-trainers/) guide. Riding
 outdoors through the winter instead? Read [bike light lumens explained](/blog/bike-light-lumens-explained/).
