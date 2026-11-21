@@ -34,6 +34,22 @@ const FEATURED = [
 ];
 const featured = FEATURED.map((r) => byRef.get(r)).filter(Boolean);
 
+/**
+ * Seasonal gift guides. The section shows only for pages built between
+ * 1 November and 31 December, so a rebuild in January drops it automatically.
+ * Gift guides reuse picks from the category guides, so they are kept out of
+ * "Top picks right now" to avoid the same product appearing twice.
+ */
+const GIFT_GUIDES = [
+  'guides/best-car-gifts',
+  'guides/car-gifts-under-50',
+  'guides/gifts-for-new-drivers',
+  'guides/car-detailing-gifts',
+];
+const buildMonth = new Date().getMonth();
+const giftSeason = buildMonth === 10 || buildMonth === 11;
+const gifts = GIFT_GUIDES.map((r) => byRef.get(r)).filter(Boolean);
+
 const latest = [...all]
   .sort((a, b) => +(b.data.updatedDate ?? b.data.publishDate) - +(a.data.updatedDate ?? a.data.publishDate))
   .slice(0, 8);
@@ -43,7 +59,7 @@ const latest = [...all]
  * image. Cards link to our own guide page — never to Amazon from the homepage.
  */
 const topPicks = all
-  .filter((e) => e.collection === 'guides')
+  .filter((e) => e.collection === 'guides' && !GIFT_GUIDES.includes(e.ref))
   .map((g) => ({ guide: g, pick: (g.data as any).picks?.find((p: any) => p.rank === 1 && p.image) }))
   .filter((x) => x.pick)
   .sort((a, b) => +(b.guide.data.updatedDate ?? b.guide.data.publishDate) - +(a.guide.data.updatedDate ?? a.guide.data.publishDate))
@@ -166,6 +182,31 @@ const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric
       </aside>
     </div>
   </section>
+
+  {giftSeason && gifts.length > 0 && (
+    <section class="section gifts-section" aria-labelledby="gifts-heading">
+      <div class="wrap">
+        <p class="eyebrow">Christmas gift guides</p>
+        <h2 id="gifts-heading" style="margin-top:.9rem">Car gifts that actually get used</h2>
+        <p class="sec-lede">
+          Most car gifts are sold on piece count. These are picked on whether they fix a problem
+          the driver actually has &mdash; check the delivery date on each listing before you order.
+        </p>
+        <div class="grid grid--2 gifts-grid" style="margin-top:1.5rem">
+          {gifts.map((entry) => (
+            <EntryCard
+              reveal
+              href={entry.href}
+              title={entry.data.title}
+              description={entry.data.description}
+              label="Gift guide"
+              image={entryImage(entry)}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   {topPicks.length > 0 && (
     <section class="section picks-section" aria-labelledby="picks-heading">
@@ -374,6 +415,7 @@ const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric
 
   /* ---- top picks carousel ---- */
   .picks-section { padding-bottom: 1rem; }
+  .gifts-section { padding-bottom: 1rem; }
   .picks-rail { list-style: none; margin-top: 1rem; }
   .pcard { width: min(72vw, 17rem); }
   .pcard a {
