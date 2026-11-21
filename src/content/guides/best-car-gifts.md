@@ -8,6 +8,9 @@ related:
   - "guides/car-gifts-under-50"
   - "guides/gifts-for-new-drivers"
   - "guides/car-detailing-gifts"
+  - "guides/winter-car-gifts"
+  - "guides/road-trip-gifts"
+  - "guides/car-gifts-for-dog-owners"
   - "guides/best-jump-starters"
   - "guides/best-dash-cams"
   - "guides/best-car-phone-mounts"
@@ -181,6 +184,10 @@ actually matter.
 
 **Under $50, or filling a stocking?** The inflator, the towel, the mount and the glass
 cleaner all fit. The full list is in [car gifts under $50](/guides/car-gifts-under-50/).
+
+**Buying for a particular kind of driver?** We have shorter lists for
+[winter driving](/guides/winter-car-gifts/), [road trips](/guides/road-trip-gifts/) and
+[dog owners](/guides/car-gifts-for-dog-owners/).
 
 ## Before you order
 

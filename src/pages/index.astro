@@ -45,6 +45,9 @@ const GIFT_GUIDES = [
   'guides/car-gifts-under-50',
   'guides/gifts-for-new-drivers',
   'guides/car-detailing-gifts',
+  'guides/winter-car-gifts',
+  'guides/road-trip-gifts',
+  'guides/car-gifts-for-dog-owners',
 ];
 const buildMonth = new Date().getMonth();
 const giftSeason = buildMonth === 10 || buildMonth === 11;
@@ -68,6 +71,15 @@ const topPicks = all
 const counts = Object.fromEntries(
   COLLECTIONS.map((c) => [c, all.filter((e) => e.collection === c).length]),
 );
+
+/** "Explore by ride": a card per section with at least one published entry. */
+const rides = [
+  { label: 'Car', href: '/guides/', blurb: 'Washing, drying, dash cams, jump starters', category: 'car' },
+  { label: 'Cycling', href: '/cycling/', blurb: 'Lights, trainers and kit for training and events', category: 'cycling' },
+  { label: 'Motorcycle', href: '/motorcycle/', blurb: 'Mounts, luggage and gear that survives vibration', category: 'motorcycle' },
+]
+  .map((r) => ({ ...r, count: all.filter((e) => e.data.category === r.category).length }))
+  .filter((r) => r.count > 0);
 
 /**
  * The hero panel states the site's central claim as data. Every buying guide
@@ -153,14 +165,14 @@ const jobs = [
 
 const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 ---
-<BaseLayout title="Moshakha — Car Gear, Decoded" description={site.description} canonical="/">
+<BaseLayout title="Moshakha — Ride Gear, Decoded" description={site.description} canonical="/">
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Independent &middot; Reader-supported</p>
         <h1>The headline spec is usually the wrong one.</h1>
         <p class="lede">
-          Car gear is sold on a single big number &mdash; GSM, peak amps, 4K, PSI.
+          Gear is sold on a single big number &mdash; GSM, lumens, watts, 4K, PSI.
           We decode what those numbers actually predict, then tell you what's worth buying.
         </p>
         <div class="hero-cta">
@@ -238,6 +250,26 @@ const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric
                     {pick.price && <span class="chip">{pick.price}</span>}
                   </span>
                 </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {rides.length > 0 && (
+    <section class="section rides-section" aria-labelledby="rides-heading">
+      <div class="wrap">
+        <p class="eyebrow">Pick your ride</p>
+        <h2 id="rides-heading" style="margin-top:.9rem">Explore by ride</h2>
+        <ul class="rides">
+          {rides.map((r) => (
+            <li>
+              <a href={r.href}>
+                <span class="ride-name">{r.label}</span>
+                <span class="ride-blurb">{r.blurb}</span>
+                <span class="ride-count tabular">{r.count} {r.count === 1 ? 'article' : 'articles'} <span aria-hidden="true">&rarr;</span></span>
               </a>
             </li>
           ))}
@@ -435,6 +467,22 @@ const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric
   .pcard-name { font-size: 1.05rem; font-weight: 700; line-height: 1.25; letter-spacing: -.015em; }
   .pcard-name b { display: block; font-size: .85rem; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
   .pcard-meta { display: flex; flex-wrap: wrap; gap: .4rem .7rem; align-items: center; margin-top: auto; padding-top: .3rem; }
+
+  /* ---- explore by ride ---- */
+  .rides-section { padding-bottom: 1rem; }
+  .rides { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .rides a {
+    display: flex; flex-direction: column; gap: .3rem; height: 100%; min-height: 3.5rem;
+    padding: 1.1rem 1.3rem; text-decoration: none; color: var(--ink);
+    background: linear-gradient(180deg, var(--surface), var(--paper-2));
+    border: 1px solid var(--rule); border-radius: var(--r);
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  .rides a:hover { border-color: rgba(255,106,43,.55); transform: translateY(-3px); box-shadow: 0 18px 40px -18px var(--signal-glow); }
+  .ride-name { font-weight: 750; font-size: 1.2rem; letter-spacing: -.015em; }
+  .ride-blurb { font-size: .92rem; color: var(--ink-2); }
+  .ride-count { margin-top: auto; padding-top: .4rem; font-family: var(--mono); font-size: .76rem; color: var(--signal); }
+  .rides a:hover .ride-name { color: var(--signal); }
 
   /* ---- trust bar ---- */
   .trust { border-block: 1px solid var(--rule); background: var(--paper-2); padding-block: 1.8rem; }

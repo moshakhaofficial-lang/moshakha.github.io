@@ -26,9 +26,15 @@ const resolved = related
   .filter((e) => e && !e.data.draft && e.ref !== currentId);
 
 // Backfill with recent articles so every page has outbound internal links.
+// Same-category entries come first so a cycling page is not padded with car-wash posts.
+const currentCategory = all.find((e) => e.ref === currentId)?.data.category ?? 'car';
 const fallback = all
   .filter((e) => !e.data.draft && e.ref !== currentId && !resolved.some((r) => r!.ref === e.ref))
-  .sort((a, b) => +b.data.publishDate - +a.data.publishDate);
+  .sort(
+    (a, b) =>
+      Number(b.data.category === currentCategory) - Number(a.data.category === currentCategory) ||
+      +b.data.publishDate - +a.data.publishDate,
+  );
 
 // Nine, not six: at three, every related ref declared beyond the third was
 // silently dropped, which left ~a third of the site with no in-body inbound

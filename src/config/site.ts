@@ -9,9 +9,9 @@
 
 export const site = {
   name: 'Moshakha',
-  tagline: 'Car Gear, Decoded',
+  tagline: 'Ride Gear, Decoded',
   description:
-    'Independent buying guides, how-tos and reviews for car care and accessories — we decode the headline specs and tell you which one actually matters.',
+    'Independent buying guides, how-tos and reviews for cars, bikes and motorcycles. We decode the headline spec and tell you which number actually matters.',
   url: 'https://www.moshakha.com',
   locale: 'en',
   author: 'Moshakha',
@@ -44,12 +44,13 @@ export const analytics = {
 } as const;
 
 export const nav = [
-  { label: 'Buying Guides', href: '/guides/' },
+  { label: 'Guides', href: '/guides/' },
   { label: 'How-To', href: '/how-to/' },
   { label: 'Reviews', href: '/reviews/' },
+  { label: 'Cycling', href: '/cycling/' },
+  { label: 'Motorcycle', href: '/motorcycle/' },
   { label: 'Gear Finder', href: '/car-gear-finder/' },
   { label: 'Blog', href: '/blog/' },
-  { label: 'About', href: '/about/' },
 ] as const;
 
 /** Shown wherever affiliate links appear, as Amazon Associates requires. */

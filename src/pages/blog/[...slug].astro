@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import RecommendedProduct from '../../components/RecommendedProduct.astro';
 import { resolveRecommendation } from '../../lib/recommend';
+import { sectionFor } from '../../lib/sections';
 import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
@@ -15,12 +16,13 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content, remarkPluginFrontmatter } = await render(entry);
 const d = entry.data;
+const section = sectionFor(d.category) ?? { label: 'Blog', href: '/blog/' };
 const rec = await resolveRecommendation(d);
 const path = `/blog/${entry.id}`;
 
 const schema = [
   articleSchema({ ...d, path, title: d.title, description: d.description, image: d.image?.src }),
-  breadcrumbSchema([{ label: 'Blog', href: '/blog' }, { label: d.title, href: path }]),
+  breadcrumbSchema([{ label: section.label, href: section.href }, { label: d.title, href: path }]),
   faqSchema(d.faq),
 ].filter(Boolean) as Record<string, unknown>[];
 ---
@@ -28,8 +30,8 @@ const schema = [
   title={d.title}
   description={d.description}
   canonical={path}
-  sectionLabel="Blog"
-  sectionHref="/blog/"
+  sectionLabel={section.label}
+  sectionHref={section.href}
   publishDate={d.publishDate}
   updatedDate={d.updatedDate}
   author={d.author}

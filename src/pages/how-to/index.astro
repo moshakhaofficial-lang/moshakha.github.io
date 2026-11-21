@@ -4,6 +4,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getCollection } from 'astro:content';
 import EntryCard from '../../components/EntryCard.astro';
 import { entryImage } from '../../lib/entry-image';
+import { sectionFor } from '../../lib/sections';
 import { site } from '../../config/site';
 
 const entries = (await getCollection('how-to'))
@@ -33,6 +34,7 @@ const schema = [{
             href={`/how-to/${entry.id}/`}
             title={entry.data.title}
             description={entry.data.description}
+            label={sectionFor(entry.data.category)?.label}
             image={entryImage(entry)}
             date={entry.data.publishDate}
           />

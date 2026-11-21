@@ -97,12 +97,20 @@ number goes wrong within days.
 ## 8. Practical relevance — the scope test
 
 Before any new category is added to the site, it's checked against one question: **would a US
-car owner reasonably consider this part of automotive gear?** Categories that are technically
-purchasable "for a car" but aren't genuinely automotive in the reader's mind — general
-electronics, home cleaning products re-badged for cars, vehicle repair parts — are out of scope,
-regardless of affiliate potential. This standard is applied explicitly in `CONTENT_ROADMAP.md`
-when evaluating candidate topics, with rejected categories listed and reasoned, not just quietly
-omitted.
+driver or rider reasonably consider this part of the gear for their car, motorcycle or bicycle?**
+
+The site covers three sections (scope widened on November 21, 2026, at the owner's decision):
+
+- **Car** — car care, car gear and car accessories (the original and largest section).
+- **Motorcycle** — accessories and maintenance gear for motorcycles and scooters.
+- **Cycling** — gear for bicycles ridden for fitness, training and events.
+
+Still out of scope, whatever the affiliate potential: general electronics with no vehicle use,
+home cleaning products re-badged for vehicles, vehicle repair parts, and categories unrelated to
+riding or driving (cosmetics, for example). Safety-critical protective equipment — child car
+seats, motorcycle helmets and protective clothing — is also deliberately left out, because a
+wrong recommendation there carries risk this site's research method can't justify. Rejected
+categories are listed and reasoned in `CONTENT_ROADMAP.md`, not just quietly omitted.
 
 ## 9. Corrections
 

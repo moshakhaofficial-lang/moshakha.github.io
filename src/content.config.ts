@@ -20,6 +20,8 @@ const base = ({ image }: SchemaContext) => ({
   image: image().optional(),
   /** Required whenever an image is set — enforced by superRefine below. */
   imageAlt: z.string().optional(),
+  /** Site section. Existing articles are cars; cycling/motorcycle get their own hub pages. */
+  category: z.enum(['car', 'cycling', 'motorcycle']).default('car'),
   draft: z.boolean().default(false),
   featured: z.boolean().default(false),
   /** "collection/slug" refs for the internal linking block. */

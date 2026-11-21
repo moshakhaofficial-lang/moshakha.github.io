@@ -182,6 +182,7 @@ a:hover { color: var(--signal-dark); }
   padding: .5rem .8rem; border-radius: 999px;
   transition: background-color .15s ease, color .15s ease;
 }
+@media (max-width: 72rem) { .site-nav a { padding-inline: .6rem; font-size: .88rem; } }
 .site-nav a:hover { color: var(--ink); background: var(--surface-2); }
 .site-nav a[aria-current="page"] { color: #140a05; background: var(--signal); font-weight: 700; }
 
@@ -221,7 +222,7 @@ a:hover { color: var(--signal-dark); }
 }
 .menu-panel a:hover { background: var(--surface-2); color: var(--ink); }
 .menu-panel a[aria-current="page"] { background: var(--signal); color: #140a05; }
-@media (min-width: 46rem) {
+@media (min-width: 58rem) {
   .site-nav--desktop { display: block; }
   .bar-actions { display: none; }
 }
