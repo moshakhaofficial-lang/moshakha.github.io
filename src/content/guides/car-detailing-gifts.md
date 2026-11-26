@@ -7,6 +7,7 @@ author: "Moshakha Editorial"
 image: "../../assets/images/product-cyclone-mitt.jpg"
 imageAlt: "The Rag Company Cyclone microfiber wash mitt, the top car detailing gift"
 related:
+  - "guides/best-tire-shine"
   - "guides/best-car-gifts"
   - "how-to/how-to-clean-exhaust-tips"
   - "how-to/how-to-clean-door-jambs"

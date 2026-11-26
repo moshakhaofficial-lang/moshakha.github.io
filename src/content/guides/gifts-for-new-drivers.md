@@ -7,6 +7,7 @@ author: "Moshakha Editorial"
 image: "../../assets/images/product-viofo-a119mini2.jpg"
 imageAlt: "VIOFO A119 Mini 2 dash cam, one of the gifts for new drivers"
 related:
+  - "guides/best-trunk-organizers"
   - "guides/best-car-gifts"
   - "guides/car-gifts-under-50"
   - "guides/best-car-emergency-kit"

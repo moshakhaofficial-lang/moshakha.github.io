@@ -32,6 +32,7 @@ steps:
   - name: "Vacuum the exposed footwell while they are out"
     text: "With the mats out you have access to the carpet they normally cover, which collects the grit that works through. Vacuum it thoroughly and check for damp — a wet footwell with dry mats usually means a leaking door seal or a blocked drain, not a spill."
 related:
+  - "guides/best-car-floor-mats"
   - "blog/perfect-interior-detail"
   - "guides/best-car-interior-cleaning-products"
   - "reviews/thisworx-car-vacuum"
