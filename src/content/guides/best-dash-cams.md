@@ -26,7 +26,7 @@ picks:
     image: "../../assets/images/product-viofo-dashcam.jpg"
     imageAlt: "VIOFO A129 Plus Duo dash cam with front and rear camera units"
     rating: 4.4
-    price: "$180–$240"
+    price: "$165–$200"
     bestFor: "Full front and rear coverage, which is where most disputed claims happen"
     summary: "Two channels matter more than resolution. A large share of contested incidents are rear-end collisions, and a front-only camera gives you nothing there. 2K front is enough to read a plate at a sensible distance; adding a rear channel covers a failure the sharpest single camera cannot."
     pros:
@@ -46,7 +46,7 @@ picks:
     image: "../../assets/images/product-viofo-a119mini2.jpg"
     imageAlt: "VIOFO A119 Mini 2 dash cam with STARVIS 2 sensor and phone app view"
     rating: 4.5
-    price: "$120–$160"
+    price: "$100–$130"
     bestFor: "A discreet front camera with genuinely good night performance"
     summary: "The STARVIS 2 sensor is the specification worth paying for. Almost all the footage that matters is shot in poor light — dusk, rain, unlit roads — and sensor quality determines whether a plate is readable there. A 4K camera with a weak sensor produces more pixels of the same unreadable smear."
     pros:
@@ -83,7 +83,6 @@ picks:
     image: "../../assets/images/product-viofo-a129.jpg"
     imageAlt: "VIOFO A129 1080p dash cam with GPS"
     rating: 4.3
-    price: "$80–$120"
     bestFor: "Getting a reliable camera fitted rather than waiting for the perfect one"
     summary: "1080p is enough to establish what happened, who was where, and roughly how fast — which is what a dash cam is actually for. It will struggle to read a plate at distance in poor light. A fitted 1080p camera is worth vastly more than a 4K one still in its box."
     pros:

@@ -11,6 +11,8 @@ related:
   - "guides/winter-car-gifts"
   - "guides/road-trip-gifts"
   - "guides/car-gifts-for-dog-owners"
+  - "guides/gifts-for-cyclists"
+  - "guides/gifts-for-motorcycle-riders"
   - "guides/best-jump-starters"
   - "guides/best-dash-cams"
   - "guides/best-car-phone-mounts"
@@ -45,7 +47,7 @@ picks:
     image: "../../assets/images/product-viofo-a119mini2.jpg"
     imageAlt: "VIOFO A119 Mini 2 dash cam with STARVIS 2 sensor and phone app view"
     rating: 4.5
-    price: "$120–$160"
+    price: "$100–$130"
     bestFor: "Someone who commutes daily and has no record of what happens in front of them"
     skipIf: "They want rear coverage too — look at a two-channel camera instead"
     summary: "A dash cam is the gift people say they've been meaning to buy for years. This one spends its money on the right spec: the STARVIS 2 sensor, which is what makes a plate readable at dusk or in rain, rather than a 4K label on a weak sensor. It's small enough to hide behind the mirror. Check whether the listing includes a memory card; if not, add an endurance-rated one."
@@ -119,7 +121,7 @@ picks:
     image: "../../assets/images/product-invisible-glass.jpg"
     imageAlt: "Invisible Glass premium aerosol glass cleaner, two 19oz cans"
     rating: 4.7
-    price: "$14–$20 (2 × 19oz)"
+    price: "$9–$14 (2 × 19oz)"
     bestFor: "Anyone fighting a hazy windshield on low winter sun"
     summary: "The haze on the inside of the windshield is worst in winter, when the sun sits low and the heater bakes plasticizer film off the dashboard. This ammonia-free cleaner cuts that film without harming tint, and the two-can pack means one for the car and one for the garage."
     pros:
@@ -187,7 +189,9 @@ cleaner all fit. The full list is in [car gifts under $50](/guides/car-gifts-und
 
 **Buying for a particular kind of driver?** We have shorter lists for
 [winter driving](/guides/winter-car-gifts/), [road trips](/guides/road-trip-gifts/) and
-[dog owners](/guides/car-gifts-for-dog-owners/).
+[dog owners](/guides/car-gifts-for-dog-owners/). Buying for someone on two wheels? See
+[gifts for cyclists](/guides/gifts-for-cyclists/) and
+[gifts for motorcycle riders](/guides/gifts-for-motorcycle-riders/).
 
 ## Before you order
 

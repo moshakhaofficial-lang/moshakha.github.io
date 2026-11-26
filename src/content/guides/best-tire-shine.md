@@ -44,7 +44,7 @@ picks:
     image: "../../assets/images/product-cg-tire-kicker.jpg"
     imageAlt: "Chemical Guys Tire Kicker extra glossy tire shine spray bottle"
     rating: 4.4
-    price: "$12–$18"
+    price: "$10–$13"
     bestFor: "Fast application, and trim or bumpers as well as tires"
     summary: "A sprayable dressing that also works on rubber trim and plastic bumpers, which makes it more versatile than a tire-only gel. Spray dressings are quicker and inherently messier — the trade-off is real, and the answer is spraying onto an applicator rather than onto the tire."
     pros:
@@ -63,7 +63,7 @@ picks:
     image: "../../assets/images/product-armorall-wheel.jpg"
     imageAlt: "Armor All Extreme wheel and tire cleaner spray bottle"
     rating: 4.3
-    price: "$8–$14"
+    price: "$5–$8"
     bestFor: "Stripping old dressing before you apply new — the reason your tires go brown"
     summary: "Not a shine product, and the most important thing on this page. Dressing applied over old dressing is why tires turn brown a few days later: the build-up oxidizes. Scrub the sidewall back to clean rubber first and any dressing performs better and lasts longer."
     pros:

@@ -93,7 +93,6 @@ picks:
     image: "../../assets/images/product-fhgroup-seatback.jpg"
     imageAlt: "FH Group multi-pocket seat back organizer with adjustable straps"
     rating: 4.2
-    price: "$15–$25"
     bestFor: "Families with kids in the back for long drives"
     summary: "Gives rear passengers somewhere to put tablets, water bottles and snacks other than the floor. Loose items in the cabin move around in hard braking, so keeping them in pockets is tidier and safer."
     pros:

@@ -61,7 +61,6 @@ picks:
     image: "../../assets/images/product-fhgroup-collapsible.jpg"
     imageAlt: "FH Group collapsible multi-compartment trunk organizer holding cargo"
     rating: 4.3
-    price: "$25–$38"
     bestFor: "SUVs and estates where a small bin just slides across a wide floor"
     summary: "A longer, multi-compartment design intended to span more of a wide trunk floor. In a large SUV a small organizer simply travels from one side to the other, which defeats the purpose. Length that fills the space is doing real work here, not just adding capacity."
     pros:
@@ -79,7 +78,6 @@ picks:
     image: "../../assets/images/product-fhgroup-seatback.jpg"
     imageAlt: "FH Group multi-pocket seat back organizer with adjustable straps"
     rating: 4.2
-    price: "$15–$25"
     bestFor: "Rear passengers, kids' items, and keeping the footwell clear"
     summary: "Hangs off the seat back rather than sitting in the trunk, which addresses a different problem: loose items in the cabin. Anything in the passenger compartment is closer to occupants in a crash than anything in the trunk, so containing cabin clutter matters more, not less."
     pros:

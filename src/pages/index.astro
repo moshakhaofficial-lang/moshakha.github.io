@@ -48,6 +48,8 @@ const GIFT_GUIDES = [
   'guides/winter-car-gifts',
   'guides/road-trip-gifts',
   'guides/car-gifts-for-dog-owners',
+  'guides/gifts-for-cyclists',
+  'guides/gifts-for-motorcycle-riders',
 ];
 const buildMonth = new Date().getMonth();
 const giftSeason = buildMonth === 10 || buildMonth === 11;
@@ -199,10 +201,10 @@ const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric
     <section class="section gifts-section" aria-labelledby="gifts-heading">
       <div class="wrap">
         <p class="eyebrow">Christmas gift guides</p>
-        <h2 id="gifts-heading" style="margin-top:.9rem">Car gifts that actually get used</h2>
+        <h2 id="gifts-heading" style="margin-top:.9rem">Gifts that actually get used</h2>
         <p class="sec-lede">
-          Most car gifts are sold on piece count. These are picked on whether they fix a problem
-          the driver actually has &mdash; check the delivery date on each listing before you order.
+          Most gifts are sold on piece count. These are picked on whether they fix a problem
+          the driver or rider actually has &mdash; check the delivery date on each listing before you order.
         </p>
         <div class="grid grid--2 gifts-grid" style="margin-top:1.5rem">
           {gifts.map((entry) => (

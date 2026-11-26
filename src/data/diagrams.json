@@ -386,5 +386,29 @@
  "trainer-types-compared": {
   "title": "Wheel-on vs direct-drive trainers",
   "sub": "Where the tire sits changes accuracy, wear and noise more than maximum watts do"
+ },
+ "bike-computer-battery-reality": {
+  "title": "Bike computer battery: box vs your ride",
+  "sub": "The box figure is usually a light mode. Navigation, backlight and sensors cut real runtime"
+ },
+ "tire-gauge-accuracy-vs-resolution": {
+  "title": "Tire gauge: resolution vs accuracy",
+  "sub": "More decimal places on the display do not make the reading closer to the truth"
+ },
+ "heated-cushion-power-check": {
+  "title": "Heated cushion: check the power first",
+  "sub": "It runs from the 12V socket, so the socket and the shut-off matter as much as the heat"
+ },
+ "car-vacuum-corded-vs-cordless": {
+  "title": "Car vacuum: corded vs cordless",
+  "sub": "Suction over the whole job beats the peak number on the box"
+ },
+ "cyclist-gift-fit-checks": {
+  "title": "Check before you buy a cycling gift",
+  "sub": "One compatibility check per item before you buy"
+ },
+ "rider-gift-fit-checks": {
+  "title": "Check before you buy a motorcycle gift",
+  "sub": "One compatibility check per item before you buy"
  }
 }

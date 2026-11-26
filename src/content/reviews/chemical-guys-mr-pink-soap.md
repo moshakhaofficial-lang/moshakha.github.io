@@ -10,7 +10,7 @@ asin: "B071RKWXKV"
 image: "../../assets/images/product-mrpink-soap.jpg"
 imageAlt: "Chemical Guys Mr. Pink car wash soap, 64oz bottle"
 rating: 4.6
-price: "$15–$22"
+price: "$18–$28"
 verdict: "A pH-balanced concentrate that produces genuinely thick suds at a low dilution — 1 to 3 oz in a five-gallon bucket. That's not a cosmetic detail: suds are lubrication, and lubrication is what stops grit from being dragged across paint instead of lifted off it. Safe over wax, sealant and ceramic coatings, and works equally well through a foam cannon."
 pros:
   - "Highly concentrated — a 64oz bottle lasts many full washes"

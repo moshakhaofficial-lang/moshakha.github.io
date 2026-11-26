@@ -38,7 +38,6 @@ picks:
     imageAlt: "Six-pack of edgeless 540 GSM microfiber towels in yellow and gray"
     rating: 4.3
     gsm: "540"
-    price: "$12–$18 (6-pack)"
     bestFor: "Windows, mirrors, and the final wipe on any smooth surface"
     summary: "Low pile makes even contact with glass and lifts the last film of moisture instead of smearing it. If your windows streak, this is almost certainly the towel you are missing — not a different glass cleaner."
     pros: ["Genuinely streak-free on glass", "Cheap enough to retire instantly if dropped", "Edgeless, no seams"]
@@ -51,7 +50,7 @@ picks:
     image: "../../assets/images/product-woolly-mammoth.jpg"
     imageAlt: "Chemical Guys Woolly Mammoth plush drying towel"
     rating: 4.4
-    price: "$20–$28"
+    price: "$22–$32"
     bestFor: "Buffing off cured wax, sealant and spray products"
     summary: "Deep plush pile lifts cured residue up and away from the paint instead of pushing it around, with enough capacity to do a whole panel without loading up. The same depth that makes it slow at drying makes it good here."
     pros: ["Deep pile holds cured residue away from paint", "Large working area", "Very soft on delicate clear coats"]

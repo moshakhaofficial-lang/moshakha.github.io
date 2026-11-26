@@ -89,7 +89,7 @@ picks:
     image: "../../assets/images/product-invisible-glass.jpg"
     imageAlt: "Invisible Glass premium aerosol glass cleaner, two 19oz cans"
     rating: 4.7
-    price: "$14–$20 (2 × 19oz)"
+    price: "$9–$14 (2 × 19oz)"
     bestFor: "The oily film on the inside of the windshield that normal cleaner smears"
     summary: "Ammonia-free and tint-safe, which is the specification that matters — ammonia degrades aftermarket tint and interior plastics over time. The aerosol delivers a fine, even mist that cuts the plasticizer haze interior glass accumulates, and which pump sprays tend to push around."
     pros:
@@ -107,7 +107,7 @@ picks:
     image: "../../assets/images/product-weathertech-techcare.jpg"
     imageAlt: "WeatherTech TechCare FloorLiner cleaner and protector spray bottles"
     rating: 4.6
-    price: "$18–$26"
+    price: "$25–$34"
     bestFor: "Rubber and TPE floor liners that have gone chalky and gray"
     summary: "Rubber and thermoplastic liners need different chemistry from carpet, and household cleaners leave them either chalky or slick. Slick is the dangerous outcome — a glossy liner under the pedals is a real hazard. This is formulated to clean and protect without leaving a slippery finish."
     pros:

@@ -131,7 +131,7 @@ picks:
     image: "../../assets/images/product-invisible-glass.jpg"
     imageAlt: "Invisible Glass premium aerosol glass cleaner, two 19oz cans"
     rating: 4.7
-    price: "$14–$20 (2 × 19oz)"
+    price: "$9–$14 (2 × 19oz)"
     bestFor: "A windshield that glares and smears in low winter sun"
     summary: "Cuts the oily film on the inside of the windshield that turns into blinding glare when the sun sits low. Ammonia-free, so it's safe on tint."
     pros:

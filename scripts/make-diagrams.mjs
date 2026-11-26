@@ -1447,6 +1447,149 @@ diagrams['pre-rinse-sequence'] = steps(
       'Where the tire sits changes accuracy, wear and noise more than maximum watts do',
       b);
   }
+
+  /* Batch 2 helpers */
+  const headCard = (x, y, w, h, color, bg, head) =>
+    box(x, y, w, h, { stroke: color, sw: 2.5 }) +
+    `<rect x="${x}" y="${y}" width="${w}" height="52" rx="12" fill="${bg}"/><rect x="${x}" y="${y + 40}" width="${w}" height="12" fill="${bg}"/>` +
+    t(x + 26, y + 34, head, 21, color, { bold: 1 });
+  const checkCard = (x, y, w, h, n, head, desc, chars) =>
+    box(x, y, w, h) + badge(x + 34, y + 38, n) + t(x + 62, y + 45, head, 20, C.ink, { bold: 1 }) + wrap(desc, x + 24, y + 86, chars, 17, C.ink2);
+  const checklist = (rows, y0, step, h, tx) => {
+    let s = '';
+    rows.forEach(([label, text], i) => {
+      const y = y0 + i * step;
+      s += box(56, y, 1088, h) +
+        `<circle cx="92" cy="${y + h / 2}" r="15" fill="${C.goodBg}" stroke="${C.good}" stroke-width="2"/>` +
+        t(92, y + h / 2 + 6, '✓', 17, C.good, { anchor: 'middle', bold: 1 }) +
+        t(122, y + h / 2 + 7, label, 21, C.ink, { bold: 1 }) + t(tx, y + h / 2 + 7, text, 19, C.ink2);
+    });
+    return s;
+  };
+  const rideChoice = (y, text, sub) =>
+    box(56, y, 1088, 80, { dash: true, stroke: C.ink3, fill: 'none' }) +
+    t(86, y + 36, text, 20, C.ink, { bold: 1 }) + t(86, y + 62, sub, 17, C.ink2);
+
+  /* 9. Bike computer battery reality */
+  {
+    let b = '';
+    b += box(56, 150, 1088, 240);
+    b += t(80, 213, 'Box figure', 19, C.ink, { bold: 1 }) + `<rect x="270" y="186" width="850" height="44" rx="8" fill="${C.ink3}"/>`;
+    b += t(290, 215, 'Measured in a light mode', 17, '#fff', { bold: 1 });
+    b += t(80, 283, 'Your ride', 19, C.ink, { bold: 1 }) + box(270, 258, 850, 44, { dash: true, stroke: C.ink3, rx: 8, fill: 'none' });
+    b += `<rect x="270" y="258" width="360" height="44" rx="8" fill="${C.brand}"/>` + t(290, 287, 'Less runtime in real use', 17, '#fff', { bold: 1 });
+    ['Turn-by-turn navigation', 'Backlight on', 'Several sensors connected'].forEach((l, i) => {
+      const x = 80 + i * 348;
+      b += box(x, 336, 336, 44, { fill: C.badBg, stroke: C.bad }) + t(x + 168, 365, l, 17, C.bad, { anchor: 'middle', bold: 1 });
+    });
+    b += t(80, 326, 'EACH ONE CUTS REAL RUNTIME', 13, C.ink3, { bold: 1, ls: 1.2 });
+    b += headCard(56, 412, 530, 176, C.good, C.goodBg, 'Check: runtime in navigation mode');
+    b += wrap('Look for a figure stated with navigation running, not only the best case.', 80, 490, 46, 17, C.ink2);
+    b += headCard(614, 412, 530, 176, C.good, C.goodBg, 'Check: ANT+ and Bluetooth sensors');
+    b += wrap('Match the sensors you already own, such as power, heart rate or cadence.', 638, 490, 46, 17, C.ink2);
+    diagrams['bike-computer-battery-reality'] = frame(
+      'Bike computer battery: box vs your ride',
+      'The box figure is usually a light mode. Navigation, backlight and sensors cut real runtime',
+      b);
+  }
+
+  /* 10. Tire gauge accuracy vs resolution */
+  {
+    let b = '';
+    b += headCard(56, 150, 530, 262, C.ink3, '#f1f0ec', 'Resolution');
+    b += headCard(614, 150, 530, 262, C.brand, C.brandLight, 'Accuracy');
+    for (let i = 0; i <= 40; i++) {
+      const x = 86 + i * 11, tall = i % 5 === 0;
+      b += `<line x1="${x}" y1="${tall ? 258 : 266}" x2="${x}" y2="282" stroke="${C.ink2}" stroke-width="2"/>`;
+    }
+    b += t(86, 244, 'Display steps', 15, C.ink3, { bold: 1 });
+    b += wrap('How finely the display divides the scale. It says nothing about whether the reading is right.', 80, 330, 46, 17, C.ink2);
+    const ax = 644, base = 280;
+    b += `<line x1="${ax}" y1="${base}" x2="${ax + 470}" y2="${base}" stroke="${C.ink2}" stroke-width="3"/>`;
+    b += `<polygon points="${ax + 180},${base - 4} ${ax + 168},${base - 24} ${ax + 192},${base - 24}" fill="${C.good}"/>`;
+    b += `<polygon points="${ax + 320},${base - 4} ${ax + 308},${base - 24} ${ax + 332},${base - 24}" fill="${C.brand}"/>`;
+    b += t(ax + 180, base - 36, 'True pressure', 15, C.good, { anchor: 'middle', bold: 1 }) + t(ax + 320, base - 36, 'Display shows', 15, C.brand, { anchor: 'middle', bold: 1 });
+    b += `<path d="M${ax + 180} ${base + 14} V${base + 26} H${ax + 320} V${base + 14}" fill="none" stroke="${C.bad}" stroke-width="2.5"/>`;
+    b += t(ax + 250, base + 50, 'Gap', 16, C.bad, { anchor: 'middle', bold: 1 });
+    b += wrap('How close the reading is to the true pressure. This is what you actually need.', 638, 372, 46, 17, C.ink2);
+    b += box(56, 430, 1088, 52, { fill: C.brandLight, stroke: C.brand });
+    b += t(600, 464, 'A display can show 0.1 PSI steps and still be off by more than a step.', 19, C.brand, { anchor: 'middle', bold: 1 });
+    b += box(56, 500, 530, 88) + t(80, 534, 'Check pressure cold', 20, C.ink, { bold: 1 }) + t(80, 562, 'Before driving, or after the car has rested.', 17, C.ink2);
+    b += box(614, 500, 530, 88) + t(638, 534, 'Use the door-jamb placard number', 20, C.ink, { bold: 1 }) + t(638, 562, 'Not the maximum printed on the sidewall.', 17, C.ink2);
+    diagrams['tire-gauge-accuracy-vs-resolution'] = frame(
+      'Tire gauge: resolution vs accuracy',
+      'More decimal places on the display do not make the reading closer to the truth',
+      b);
+  }
+
+  /* 11. Heated cushion power check */
+  {
+    let b = '';
+    const node = (x, label, sub, o = {}) =>
+      box(x, 150, 300, 110, { stroke: o.stroke, fill: o.fill, sw: o.sw }) +
+      t(x + 150, 192, label, 22, o.color ?? C.ink, { bold: 1, anchor: 'middle' }) + t(x + 150, 226, sub, 16, C.ink2, { anchor: 'middle' });
+    b += node(56, '12V socket', 'Where the power comes from') + node(450, 'Fuse', 'Protects the circuit') + node(844, 'Heated cushion', 'Draws power to heat', { stroke: C.brand, fill: C.brandLight, sw: 2.5, color: C.brand });
+    b += arrowR(366, 440, 205, C.ink2, false) + arrowR(760, 834, 205, C.ink2, false);
+    b += checkCard(56, 290, 346, 160, 1, 'Socket fuse rating', 'Find it in the car manual. The cushion must fit within it.', 32);
+    b += checkCard(427, 290, 346, 160, 2, 'Live with ignition off?', 'Some sockets stay powered after the key is out. Test it with the ignition off.', 32);
+    b += checkCard(798, 290, 346, 160, 3, 'Auto shut-off timer', 'So it cannot run down the battery or keep heating unattended.', 32);
+    b += box(56, 480, 1088, 64, { fill: C.goodBg, stroke: C.good });
+    b += t(600, 520, 'Three quick checks before first use.', 19, C.good, { anchor: 'middle', bold: 1 });
+    diagrams['heated-cushion-power-check'] = frame(
+      'Heated cushion: check the power first',
+      'It runs from the 12V socket, so the socket and the shut-off matter as much as the heat',
+      b);
+  }
+
+  /* 12. Car vacuum corded vs cordless */
+  {
+    let b = '';
+    const chart = (x, color, bg, head, cap, endY) => {
+      let s = headCard(x, 150, 530, 282, color, bg, head) + t(x + 26, 234, cap, 17, color, { bold: 1 });
+      s += `<line x1="${x + 50}" y1="252" x2="${x + 50}" y2="390" stroke="${C.ink3}" stroke-width="2"/><line x1="${x + 50}" y1="390" x2="${x + 490}" y2="390" stroke="${C.ink3}" stroke-width="2"/>`;
+      s += t(x + 60, 266, 'Suction', 14, C.ink3, { bold: 1, ls: 1.2 });
+      s += `<line x1="${x + 50}" y1="284" x2="${x + 480}" y2="${endY}" stroke="${color}" stroke-width="5" stroke-linecap="round"/>`;
+      s += t(x + 50, 416, 'Start of job', 15, C.ink3) + t(x + 490, 416, 'End of job', 15, C.ink3, { anchor: 'end' });
+      return s;
+    };
+    b += chart(56, C.good, C.goodBg, 'Corded 12V', 'Holds suction for the whole job', 284);
+    b += chart(614, C.bad, C.badBg, 'Cordless', 'Suction fades as the battery drains', 366);
+    b += box(56, 452, 530, 136) + t(80, 488, 'Runtime at usable power', 20, C.ink, { bold: 1 }) + wrap('Matters more than the peak suction number, which is a brief best case.', 80, 518, 46, 17, C.ink2);
+    b += box(614, 452, 530, 136) + t(638, 488, 'Pet hair needs agitation', 20, C.ink, { bold: 1 }) + wrap('A brush or rubber tool lifts hair from fabric. Suction alone often leaves it woven in.', 638, 518, 46, 17, C.ink2);
+    diagrams['car-vacuum-corded-vs-cordless'] = frame(
+      'Car vacuum: corded vs cordless',
+      'Suction over the whole job beats the peak number on the box',
+      b);
+  }
+
+  /* 13. Cyclist gift fit checks */
+  {
+    let b = checklist([
+      ['Trainer', 'Drivetrain and axle type match their bike'],
+      ['Radar light', 'A compatible bike computer, or a phone on the bars'],
+      ['Trunk rack', 'Fits their car, and is not for e-bikes'],
+      ['Inflator', 'Valve type: Presta or Schrader'],
+    ], 150, 86, 74, 300);
+    b += rideChoice(500, 'Helmets and clothing: let the rider choose', 'Fit and style are personal. A gift card avoids a wrong size.');
+    diagrams['cyclist-gift-fit-checks'] = frame(
+      'Check before you buy a cycling gift',
+      'One compatibility check per item before you buy',
+      b);
+  }
+
+  /* 14. Rider gift fit checks */
+  {
+    let b = checklist([
+      ['Battery maintainer', 'Lead-acid or lithium: it must match the battery type'],
+      ['Phone mount', 'Handlebar diameter, and the phone and its case'],
+      ['Inflator', 'For topping up, not inflating from flat'],
+    ], 150, 108, 90, 350);
+    b += rideChoice(496, 'Helmets and protective gear: let the rider choose', 'Fit and certification are personal. A gift card avoids a wrong size.');
+    diagrams['rider-gift-fit-checks'] = frame(
+      'Check before you buy a motorcycle gift',
+      'One compatibility check per item before you buy',
+      b);
+  }
 }
 
 await mkdir(OUT, { recursive: true });

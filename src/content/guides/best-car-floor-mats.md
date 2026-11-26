@@ -44,7 +44,7 @@ picks:
     image: "../../assets/images/product-weathertech-universal-mats.jpg"
     imageAlt: "WeatherTech semi-universal all-weather floor mats, four-piece black set"
     rating: 4.3
-    price: "$70–$110"
+    price: "$45–$60"
     bestFor: "Covering front and rear footwells properly in a family car"
     summary: "The four-piece version, which matters if the back seats see actual use. Rear footwells get neglected in mat purchases and then take the worst of the wet shoes and dropped food. Buying a front-only set and regretting it later is the common pattern here."
     pros:
@@ -62,7 +62,7 @@ picks:
     image: "../../assets/images/product-weathertech-techcare.jpg"
     imageAlt: "WeatherTech TechCare FloorLiner cleaner and protector spray bottles"
     rating: 4.6
-    price: "$18–$26"
+    price: "$25–$34"
     bestFor: "Stopping TPE and rubber liners going chalky gray"
     summary: "Rubber and TPE need different chemistry from carpet, and household cleaners leave them either chalky or slick. Slick is the dangerous outcome. This cleans and protects without a gloss finish, which is the specification that matters for anything under your pedals."
     pros:

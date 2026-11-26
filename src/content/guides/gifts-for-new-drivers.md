@@ -61,7 +61,7 @@ picks:
     image: "../../assets/images/product-viofo-a119mini2.jpg"
     imageAlt: "VIOFO A119 Mini 2 dash cam with STARVIS 2 sensor and phone app view"
     rating: 4.5
-    price: "$120–$160"
+    price: "$100–$130"
     bestFor: "Settling who was at fault in a minor collision"
     summary: "A new driver in a disputed fender-bender is in a weak position without evidence. A dash cam records it. This one has the STARVIS 2 sensor, which is what keeps a plate readable at dusk and in rain, and it's small enough to sit hidden behind the mirror."
     pros:

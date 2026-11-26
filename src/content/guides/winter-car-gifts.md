@@ -62,7 +62,7 @@ picks:
     image: "../../assets/images/product-weathertech-universal-mats.jpg"
     imageAlt: "WeatherTech semi-universal all-weather floor mats, four-piece black set"
     rating: 4.3
-    price: "$70–$110"
+    price: "$45–$60"
     bestFor: "A car with carpet mats that soak up snowmelt all winter"
     summary: "Snow off boots melts into the carpet and carries road salt with it, which leaves white stains and keeps the footwell damp. Raised-edge rubber mats hold the slush so it can be tipped out. The four-piece set covers the rear footwells too, which get just as wet."
     pros:
@@ -80,7 +80,7 @@ picks:
     image: "../../assets/images/product-weathertech-techcare.jpg"
     imageAlt: "WeatherTech TechCare FloorLiner cleaner and protector spray bottles"
     rating: 4.6
-    price: "$18–$26"
+    price: "$25–$34"
     bestFor: "Someone who already has rubber mats that have gone white and chalky"
     summary: "Salt and slush leave rubber mats crusted and gray. This cleans them without a glossy finish, which matters: a slick mat under the pedals is a hazard. A good add-on if you're also giving the mats."
     pros:
@@ -98,7 +98,7 @@ picks:
     image: "../../assets/images/product-invisible-glass.jpg"
     imageAlt: "Invisible Glass premium aerosol glass cleaner, two 19oz cans"
     rating: 4.7
-    price: "$14–$20 (2 × 19oz)"
+    price: "$9–$14 (2 × 19oz)"
     bestFor: "A windshield that fogs fast and glares in low winter sun"
     summary: "A film builds up on the inside of the windshield, and in winter it causes two problems: moisture has more to cling to, so the glass fogs faster, and low sun turns the film into glare. Ammonia-free and safe on tint."
     pros:

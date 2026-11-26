@@ -113,7 +113,7 @@ picks:
     image: "../../assets/images/product-invisible-glass.jpg"
     imageAlt: "Invisible Glass premium aerosol glass cleaner, two 19oz cans"
     rating: 4.7
-    price: "$14–$20 (2 × 19oz)"
+    price: "$9–$14 (2 × 19oz)"
     bestFor: "The streaky inside of the windshield"
     summary: "Ammonia-free and tint-safe, and it cuts the oily film on interior glass that most cleaners just push around. Two cans per pack."
     pros:

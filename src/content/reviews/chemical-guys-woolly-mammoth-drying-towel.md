@@ -10,7 +10,7 @@ asin: "B086M83K76"
 image: "../../assets/images/product-woolly-mammoth.jpg"
 imageAlt: "Chemical Guys Woolly Mammoth microfiber drying towel"
 rating: 4.4
-price: "$20–$28"
+price: "$22–$32"
 verdict: "A genuinely soft, large and forgiving towel that is easy to recommend to nervous beginners — and a slower drying tool than twisted loop alternatives at the same size. Buy it for softness and price, not for one-pass speed."
 pros:
   - "Very soft, deep pile — forgiving on soft clear coats"

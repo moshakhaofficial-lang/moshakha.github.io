@@ -67,7 +67,7 @@ picks:
     image: "../../assets/images/product-woolly-mammoth.jpg"
     imageAlt: "Chemical Guys Woolly Mammoth plush drying towel"
     rating: 4.4
-    price: "$20–$28"
+    price: "$22–$32"
     bestFor: "Drivers who want maximum softness and aren't chasing one-pass speed"
     skipIf: "You want the fastest possible one-pass dry on a large vehicle — twisted loop beats plush there"
     summary: "A deep, plush high-pile towel at 25x36in. It is very soft, widely stocked and forgiving — a reasonable default if you're nervous about marring. Plush pile holds water well but releases it more slowly than twisted loop, so it saturates sooner on a big vehicle."
@@ -109,7 +109,6 @@ picks:
     imageAlt: "Six-pack of edgeless 540 GSM microfiber towels in yellow and gray"
     rating: 4.3
     gsm: "540"
-    price: "$12–$18 (6-pack)"
     bestFor: "Glass, door shuts, badges and final touch-ups — not drying panels"
     skipIf: "You are looking for a towel to dry the car with — this has no capacity for that job"
     summary: "These are not drying towels and shouldn't be sold as them. They are the low-pile companions every drying towel needs: 540 GSM edgeless squares for glass, door jambs and chasing the drips a big towel leaves behind. Buying a stack of these fixes more streak complaints than upgrading your main towel does."

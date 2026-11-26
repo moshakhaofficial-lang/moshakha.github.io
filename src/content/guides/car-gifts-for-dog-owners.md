@@ -58,7 +58,7 @@ picks:
     image: "../../assets/images/product-weathertech-universal-mats.jpg"
     imageAlt: "WeatherTech semi-universal all-weather floor mats, four-piece black set"
     rating: 4.3
-    price: "$70–$110"
+    price: "$45–$60"
     bestFor: "Dogs that ride in the rear footwell or jump in with muddy paws"
     summary: "Raised-edge rubber mats hold mud and water so they can be lifted out and hosed off, instead of it soaking into the carpet. The four-piece set matters here because dogs often ride in the back."
     pros:
@@ -94,7 +94,7 @@ picks:
     image: "../../assets/images/product-invisible-glass.jpg"
     imageAlt: "Invisible Glass premium aerosol glass cleaner, two 19oz cans"
     rating: 4.7
-    price: "$14–$20 (2 × 19oz)"
+    price: "$9–$14 (2 × 19oz)"
     bestFor: "Rear side windows covered in nose prints"
     summary: "Cuts the oily smears a dog leaves on the side windows without streaking. Ammonia-free, so it's safe on tinted rear glass."
     pros:
