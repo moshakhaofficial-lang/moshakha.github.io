@@ -5,6 +5,8 @@ targetKeyword: "motorcycle phone mount vibration"
 category: "motorcycle"
 publishDate: 2026-11-21
 author: "Moshakha Editorial"
+image: "../../assets/images/motorcycle-mount-damping.webp"
+imageAlt: "How engine vibration reaches a phone through a rigid motorcycle mount and how a damper reduces it"
 recommended: "guides/best-motorcycle-phone-mounts"
 related:
   - "guides/best-motorcycle-phone-mounts"

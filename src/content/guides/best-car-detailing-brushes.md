@@ -8,6 +8,7 @@ image: "../../assets/images/contamination-chain.webp"
 imageAlt: "Why brushes used on wheels must never touch paint afterwards"
 related:
   - "reviews/brush-hero-wheel-brush"
+  - "how-to/how-to-clean-exhaust-tips"
   - "reviews/drill-brush-automotive-cleaning-kit"
   - "how-to/how-to-use-a-clay-bar"
   - "blog/wheel-rim-care"

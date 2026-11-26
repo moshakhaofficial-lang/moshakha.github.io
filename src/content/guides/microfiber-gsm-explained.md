@@ -9,6 +9,7 @@ imageAlt: "Chart mapping microfiber GSM ranges to the jobs each is right and wro
 featured: true
 related:
   - "guides/best-car-drying-towels"
+  - "blog/big-drying-towel"
   - "blog/500-gsm-vs-800-gsm"
   - "blog/microfibre-care-101"
 faq:

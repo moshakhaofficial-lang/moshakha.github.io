@@ -4,6 +4,8 @@ description: "Road trip gift lists are full of neck pillows. Six gifts that keep
 targetKeyword: "road trip gifts"
 publishDate: 2026-11-21
 author: "Moshakha Editorial"
+image: "../../assets/images/product-jackery-300plus.jpg"
+imageAlt: "Jackery Explorer 300 Plus portable power station, the top road trip gift"
 related:
   - "guides/best-car-gifts"
   - "guides/best-portable-power-stations"

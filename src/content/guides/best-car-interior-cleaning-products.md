@@ -9,6 +9,7 @@ imageAlt: "Matching interior cleaner strength to each surface in a car"
 featured: true
 related:
   - "reviews/chemical-guys-total-interior-cleaner"
+  - "guides/best-car-vacuums"
   - "reviews/invisible-glass-aerosol-cleaner"
   - "reviews/chemical-guys-leather-cleaner-kit"
   - "blog/perfect-interior-detail"

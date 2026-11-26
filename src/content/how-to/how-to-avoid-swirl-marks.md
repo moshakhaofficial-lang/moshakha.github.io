@@ -8,6 +8,7 @@ image: "../../assets/images/swirl-marks.webp"
 imageAlt: "Diagram showing trapped grit cutting scratches into clear coat, and why circular motion makes them more visible than straight lines"
 related:
   - "how-to/two-bucket-car-wash-method"
+  - "blog/bird-droppings-and-paint-etching"
   - "how-to/wash-mitt-vs-sponge"
   - "guides/best-car-drying-towels"
   - "how-to/how-to-remove-water-spots"

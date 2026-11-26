@@ -9,6 +9,7 @@ imageAlt: "Two bike light beams with the same lumens: an unshaped beam that dazz
 category: "cycling"
 related:
   - "blog/bike-light-lumens-explained"
+  - "guides/best-bike-computers"
   - "guides/best-indoor-bike-trainers"
   - "blog/indoor-bike-trainer-types"
   - "guides/best-tire-inflators"

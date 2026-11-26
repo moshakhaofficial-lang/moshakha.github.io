@@ -4,8 +4,12 @@ description: "Boxed detailing kits are sold on piece count and padded with fille
 targetKeyword: "car detailing gifts"
 publishDate: 2026-11-21
 author: "Moshakha Editorial"
+image: "../../assets/images/product-cyclone-mitt.jpg"
+imageAlt: "The Rag Company Cyclone microfiber wash mitt, the top car detailing gift"
 related:
   - "guides/best-car-gifts"
+  - "how-to/how-to-clean-exhaust-tips"
+  - "how-to/how-to-clean-door-jambs"
   - "guides/car-gifts-under-50"
   - "guides/best-car-wash-mitts"
   - "guides/best-car-drying-towels"

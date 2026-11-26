@@ -9,6 +9,7 @@ imageAlt: "Cross-sections of twisted loop, plush and waffle weave microfiber, ea
 featured: true
 related:
   - "reviews/rag-company-liquid8r-drying-towel"
+  - "blog/big-drying-towel"
   - "guides/microfiber-gsm-explained"
   - "blog/microfibre-care-101"
   - "guides/best-car-wash-mitts"

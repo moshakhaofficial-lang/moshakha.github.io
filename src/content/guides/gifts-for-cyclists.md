@@ -9,6 +9,7 @@ image: "../../assets/images/cyclist-gift-fit-checks.webp"
 imageAlt: "Checklist of compatibility checks before buying a cycling gift: trainer, radar light, trunk rack and inflator"
 related:
   - "guides/best-bike-lights"
+  - "guides/best-bike-computers"
   - "guides/best-indoor-bike-trainers"
   - "guides/best-car-bike-racks"
   - "blog/bike-light-lumens-explained"

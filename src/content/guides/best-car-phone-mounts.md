@@ -8,6 +8,7 @@ image: "../../assets/images/mount-placement-zones.webp"
 imageAlt: "Where a car phone mount belongs relative to the driver sightline"
 related:
   - "reviews/miracase-3-in-1-phone-holder"
+  - "guides/best-wireless-carplay-adapters"
   - "guides/best-dash-cams"
   - "guides/best-car-interior-cleaning-products"
   - "blog/perfect-interior-detail"

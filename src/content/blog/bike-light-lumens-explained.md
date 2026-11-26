@@ -5,6 +5,8 @@ targetKeyword: "bike light lumens explained"
 category: "cycling"
 publishDate: 2026-11-21
 author: "Moshakha Editorial"
+image: "../../assets/images/bike-light-beam-cutoff.webp"
+imageAlt: "Two bike light beams with the same lumens: an unshaped beam that dazzles and a cut-off beam that lights the road"
 recommended: "guides/best-bike-lights"
 related:
   - "guides/best-bike-lights"

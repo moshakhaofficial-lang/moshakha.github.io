@@ -8,6 +8,7 @@ image: "../../assets/images/car-charger-watt-split.webp"
 imageAlt: "How a car charger total wattage is shared between ports when two devices are plugged in"
 related:
   - "blog/does-12v-socket-stay-on-with-ignition-off"
+  - "guides/best-wireless-carplay-adapters"
   - "guides/best-car-phone-mounts"
   - "guides/best-dash-cams"
   - "guides/best-portable-power-stations"

@@ -5,9 +5,12 @@ targetKeyword: "indoor bike trainer types"
 category: "cycling"
 publishDate: 2026-11-21
 author: "Moshakha Editorial"
+image: "../../assets/images/trainer-types-compared.webp"
+imageAlt: "Wheel-on and direct-drive indoor bike trainers compared on fit, accuracy, tire wear and noise"
 recommended: "guides/best-indoor-bike-trainers"
 related:
   - "guides/best-indoor-bike-trainers"
+  - "guides/best-bike-computers"
   - "blog/bike-light-lumens-explained"
 faq:
   - q: "What is the difference between a wheel-on and a direct-drive trainer?"

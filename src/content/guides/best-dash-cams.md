@@ -8,6 +8,7 @@ image: "../../assets/images/dashcam-power-paths.webp"
 imageAlt: "Dash cam power options, 12V socket against a hardwire kit"
 related:
   - "guides/best-car-phone-mounts"
+  - "guides/best-wireless-carplay-adapters"
   - "guides/best-jump-starters"
   - "blog/glass-cleaning-mastery"
   - "how-to/how-to-install-a-dash-cam"

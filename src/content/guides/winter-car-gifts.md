@@ -8,6 +8,7 @@ image: "../../assets/images/product-weathertech-universal-mats.jpg"
 imageAlt: "WeatherTech all-weather floor mats, one of the winter car gifts"
 related:
   - "guides/best-car-gifts"
+  - "guides/best-tire-pressure-gauges"
   - "guides/car-gifts-under-50"
   - "guides/best-jump-starters"
   - "guides/best-car-floor-mats"

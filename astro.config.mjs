@@ -2,7 +2,29 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
+import { readdirSync, readFileSync } from 'node:fs';
 import { remarkReadingTime } from './src/lib/remark-reading-time.mjs';
+
+// Astro config runs before content collections load, so read frontmatter directly.
+// Maps URL path -> real date (updatedDate, else publishDate); drafts skipped.
+const SECTIONS = ['guides', 'how-to', 'reviews', 'blog'];
+const field = (fm, key) => fm.match(new RegExp(`^${key}:\\s*["']?([^"'\\s]+)`, 'm'))?.[1];
+const lastmods = {};
+for (const section of SECTIONS) {
+  const dir = `./src/content/${section}`;
+  for (const file of readdirSync(dir).filter((f) => /\.mdx?$/.test(f))) {
+    const fm = readFileSync(`${dir}/${file}`, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+    if (field(fm, 'draft') === 'true') continue;
+    const date = String(field(fm, 'updatedDate') ?? field(fm, 'publishDate') ?? '').slice(0, 10);
+    if (!date) continue;
+    const category = field(fm, 'category');
+    // The article itself, plus the newest date for its section, category and the homepage.
+    lastmods[`/${section}/${file.replace(/\.mdx?$/, '')}/`] = date;
+    for (const key of [`/${section}/`, `/${category}/`, '/']) {
+      if (!(lastmods[key] >= date)) lastmods[key] = date;
+    }
+  }
+}
 
 export default defineConfig({
   site: 'https://www.moshakha.com',
@@ -22,12 +44,12 @@ export default defineConfig({
         // listing them in the sitemap as well as their own canonical target
         // sends a conflicting signal about which URL to index.
         !page.includes('/blog/can-you-use-fabric-softener-on-microfiber'),
-      changefreq: 'weekly',
-      lastmod: new Date(),
       // Ensure exactly one trailing slash so sitemap URLs match the
       // <link rel="canonical"> tag emitted by Seo.astro.
       serialize: (item) => {
         item.url = item.url.replace(/\/*$/, '/');
+        const date = lastmods[new URL(item.url).pathname];
+        if (date) item.lastmod = date;
         return item;
       },
     }),

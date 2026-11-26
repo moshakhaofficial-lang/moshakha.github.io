@@ -5,6 +5,8 @@ targetKeyword: "motorcycle battery winter storage"
 category: "motorcycle"
 publishDate: 2026-11-21
 author: "Moshakha Editorial"
+image: "../../assets/images/battery-maintainer-vs-trickle.webp"
+imageAlt: "Trickle charger constant current compared with a smart maintainer charge, float and top-up cycle"
 totalTime: "PT20M"
 supplies:
   - "A smart battery maintainer suited to your battery type"

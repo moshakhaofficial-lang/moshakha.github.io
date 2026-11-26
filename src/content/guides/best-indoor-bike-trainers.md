@@ -9,6 +9,7 @@ imageAlt: "Wheel-on and direct-drive indoor bike trainers compared on fit, accur
 category: "cycling"
 related:
   - "blog/indoor-bike-trainer-types"
+  - "guides/best-bike-computers"
   - "guides/best-bike-lights"
   - "blog/bike-light-lumens-explained"
   - "guides/best-tire-inflators"

@@ -4,8 +4,11 @@ description: "Eight car gifts and stocking stuffers under $50, each chosen becau
 targetKeyword: "car gifts under 50"
 publishDate: 2026-11-21
 author: "Moshakha Editorial"
+image: "../../assets/images/product-astroai-inflator.jpg"
+imageAlt: "AstroAI portable tire inflator, the top car gift under $50"
 related:
   - "guides/best-car-gifts"
+  - "guides/best-tire-pressure-gauges"
   - "guides/car-detailing-gifts"
   - "guides/gifts-for-new-drivers"
   - "guides/best-tire-inflators"

@@ -30,6 +30,7 @@ steps:
     text: "Some vehicles need the tire pressure monitoring system reset after adjustment, via a button or a menu. Others relearn automatically after a few miles. If the warning light stays on after correct inflation, check the manual for the reset procedure before assuming a fault."
 related:
   - "guides/best-tire-inflators"
+  - "guides/best-tire-pressure-gauges"
   - "guides/best-tire-shine"
   - "blog/wheel-rim-care"
   - "reviews/astroai-airun-h-tire-inflator"

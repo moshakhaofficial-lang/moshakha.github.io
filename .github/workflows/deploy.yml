@@ -53,3 +53,20 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Best-effort IndexNow ping (Bing, Yandex, ...) once the deploy has succeeded.
+  # The script logs the HTTP status and always exits 0, so it can't fail the deploy.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Reuse the built site from the build job instead of rebuilding.
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+
+      - run: mkdir dist && tar -xf artifact.tar -C dist
+
+      - run: node scripts/indexnow.mjs

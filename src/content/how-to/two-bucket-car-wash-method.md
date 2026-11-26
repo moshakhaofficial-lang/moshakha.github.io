@@ -38,6 +38,7 @@ steps:
     text: "Never let the car air-dry — that is what causes water spots. Lay a drying towel flat on the panel and pull it rather than rubbing, then finish glass and door shuts with a separate low-pile towel."
 related:
   - "how-to/wash-mitt-vs-sponge"
+  - "how-to/how-to-clean-door-jambs"
   - "guides/best-car-wash-mitts"
   - "how-to/how-to-avoid-swirl-marks"
   - "blog/how-often-should-you-wash-your-car"

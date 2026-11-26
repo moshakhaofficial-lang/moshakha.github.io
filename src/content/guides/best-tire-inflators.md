@@ -8,6 +8,7 @@ image: "../../assets/images/sidewall-vs-placard.webp"
 imageAlt: "Tire sidewall maximum pressure against the door placard figure"
 related:
   - "how-to/how-to-check-tire-pressure"
+  - "guides/best-tire-pressure-gauges"
   - "guides/best-jump-starters"
   - "guides/best-tire-shine"
   - "blog/does-12v-socket-stay-on-with-ignition-off"
