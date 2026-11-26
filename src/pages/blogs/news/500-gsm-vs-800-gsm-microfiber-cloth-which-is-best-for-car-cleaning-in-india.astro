@@ -1,0 +1,28 @@
+---
+// Old Shopify-era URL for this topic. Google still has it on file (reported
+// in Search Console as 403/404 after the move), so it forwards to the current
+// article instead of dying: canonical points at the target and an immediate
+// meta refresh sends people (and crawlers) there. Excluded from the sitemap.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const target = '/blog/500-gsm-vs-800-gsm/';
+---
+<BaseLayout
+  title="Moved: 500 GSM vs 800 GSM Microfiber"
+  description="This article has moved. Read our current comparison of 500 GSM and 800 GSM microfiber towels for drying and cleaning a car."
+  canonical={target}
+>
+  <Fragment slot="head">
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+  </Fragment>
+  <div class="wrap section" style="text-align:center">
+    <p class="eyebrow">Moved</p>
+    <h1 style="margin-top:.75rem">This article has moved</h1>
+    <p style="color:var(--ink-2);margin-top:1rem;max-width:40ch;margin-inline:auto">
+      Our 500 GSM vs 800 GSM microfiber comparison now lives here.
+    </p>
+    <div style="margin-top:1.75rem">
+      <a href={target} class="btn btn--primary">Read 500 GSM vs 800 GSM</a>
+    </div>
+  </div>
+</BaseLayout>

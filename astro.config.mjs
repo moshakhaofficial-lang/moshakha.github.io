@@ -43,7 +43,9 @@ export default defineConfig({
         // Soft-redirect stubs point their own canonical at a different URL —
         // listing them in the sitemap as well as their own canonical target
         // sends a conflicting signal about which URL to index.
-        !page.includes('/blog/can-you-use-fabric-softener-on-microfiber'),
+        !page.includes('/blog/can-you-use-fabric-softener-on-microfiber') &&
+        // Old Shopify-era URLs kept only as redirects.
+        !page.includes('/blogs/news/'),
       // Ensure exactly one trailing slash so sitemap URLs match the
       // <link rel="canonical"> tag emitted by Seo.astro.
       serialize: (item) => {
