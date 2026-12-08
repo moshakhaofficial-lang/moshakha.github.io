@@ -62,6 +62,7 @@
   --max-prose: 42rem;
   --r: 20px;
   --r-sm: 12px;
+  --gutter: 1.4rem;
 
   --display: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --body: 'Archivo Variable', 'Archivo', system-ui, -apple-system, sans-serif;
@@ -113,12 +114,31 @@ a:hover { color: var(--signal-dark); }
 ::selection { background: var(--signal); color: #140a05; }
 
 /* ---------- Layout ---------- */
-.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: 1.4rem; }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
 .prose-wrap { max-width: var(--max-prose); margin-inline: auto; }
 
 .breakout {
-  width: min(var(--max), 100vw - 2.8rem);
-  margin-inline: calc(50% - min(var(--max), 100vw - 2.8rem) / 2);
+  width: min(var(--max), 100vw - 2 * var(--gutter));
+  margin-inline: calc(50% - min(var(--max), 100vw - 2 * var(--gutter)) / 2);
+}
+
+/* ---------- Fluid desktop scale ----------
+   Phones (<48rem) keep the original fixed values. From 48rem the page
+   container, gutters and article column grow smoothly with the viewport;
+   from 68rem the article gains a sidebar (see ArticleLayout). */
+@media (min-width: 48rem) {
+  :root {
+    --gutter: clamp(1.4rem, 3vw, 3rem);
+    --max: 96rem;
+    --max-prose: 44rem;
+  }
+}
+@media (min-width: 68rem) {
+  :root {
+    --max-prose: clamp(36rem, 52vw, 52rem);
+    --side-w: clamp(17rem, 22vw, 24rem);
+    --col-gap: clamp(2rem, 4vw, 4rem);
+  }
 }
 .section { padding-block: clamp(2.75rem, 6vw, 4.5rem); }
 .section--alt { background: var(--paper-2); border-block: 1px solid var(--rule); }
@@ -167,7 +187,7 @@ a:hover { color: var(--signal-dark); }
   display: flex; align-items: center; gap: .6rem; min-height: 3.5rem;
   padding-inline: 1rem;
 }
-@media (min-width: 46rem) { .site-header .wrap { padding-inline: 1.4rem; } }
+@media (min-width: 46rem) { .site-header .wrap { padding-inline: var(--gutter); } }
 .brand { display: flex; align-items: center; gap: .55rem; text-decoration: none; color: var(--ink); margin-right: auto; }
 .brand svg { flex: none; border-radius: 9px; box-shadow: 0 0 18px var(--signal-glow); }
 .brand span {
@@ -214,6 +234,10 @@ a:hover { color: var(--signal-dark); }
   box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .8);
   padding: .5rem 1rem 1.1rem; max-height: calc(100dvh - 3.5rem); overflow-y: auto;
 }
+/* A closed <details> still gives its content a layout box in current Chrome,
+   which pushed this absolutely positioned panel past the right edge on tablets
+   and caused sideways scrolling. Take it out of layout entirely when closed. */
+.menu:not([open]) .menu-panel { display: none; }
 .menu-panel ul { list-style: none; padding: 0; display: grid; gap: .15rem; }
 .menu-panel a {
   display: flex; align-items: center; min-height: 3.25rem; padding: 0 1rem;
@@ -273,7 +297,7 @@ a:hover { color: var(--signal-dark); }
 .rail {
   display: flex; gap: .9rem; overflow-x: auto; overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
-  margin-inline: -1.4rem; padding: .4rem 1.4rem 1rem; scroll-padding-inline: 1.4rem;
+  margin-inline: calc(-1 * var(--gutter)); padding: .4rem var(--gutter) 1rem; scroll-padding-inline: var(--gutter);
   scrollbar-width: thin; scrollbar-color: var(--rule-hard) transparent;
 }
 .rail > * { scroll-snap-align: start; flex: none; }
@@ -288,6 +312,10 @@ a:hover { color: var(--signal-dark); }
 
 /* ---------- Prose ---------- */
 .prose { font-size: 1.06rem; color: #d6dae0; }
+@media (min-width: 48rem) {
+  .prose { font-size: clamp(1.0625rem, .95rem + .3vw, 1.25rem); }
+  .prose h2, .prose h3 { scroll-margin-top: .5rem; }
+}
 .prose > * + * { margin-top: 1.15rem; }
 .prose h2 { margin-top: 2.6rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); color: var(--ink); }
 .prose h3 { margin-top: 1.8rem; color: var(--ink); }
@@ -315,6 +343,10 @@ a:hover { color: var(--signal-dark); }
 
 /* ---------- Spec tables ---------- */
 .table-scroll {
+  /* position: relative keeps absolutely positioned screen-reader labels inside
+     the scroll box; without it they escaped and made the whole page scroll
+     sideways on tablets. */
+  position: relative;
   overflow-x: auto; -webkit-overflow-scrolling: touch;
   margin-block: 1.5rem; border: 1px solid var(--rule); border-radius: var(--r);
 }

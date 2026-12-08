@@ -5,6 +5,7 @@ import RelatedArticles from '../components/RelatedArticles.astro';
 import DisclosureBanner from '../components/DisclosureBanner.astro';
 import BountyOffers from '../components/BountyOffers.astro';
 import Faq from '../components/Faq.astro';
+import SidebarProduct from '../components/SidebarProduct.astro';
 import { Image } from 'astro:assets';
 import diagramMeta from '../data/diagrams.json';
 import type { ImageMetadata } from 'astro';
@@ -29,14 +30,23 @@ export interface Props {
   hasAffiliateLinks?: boolean;
   /** Bounty offer keys (see config/site.ts). Non-empty also forces the disclosure banner. */
   bounties?: string[];
+  /** Markdown headings from render(entry); depth-2 ones feed the sidebar "On this page" list. */
+  headings?: { depth: number; slug: string; text: string }[];
+  /** Product shown in the wide-screen sidebar card. */
+  sidebarPick?: {
+    name: string; brand: string; asin: string | null;
+    image?: ImageMetadata; imageAlt?: string; rating: number; price?: string;
+  };
 }
 
 const {
   title, description, canonical, sectionLabel, sectionHref,
   publishDate, updatedDate, author, image, imageAlt, readingMinutes,
   schema, faq = [], related = [], currentId, hasAffiliateLinks = false,
-  bounties = [],
+  bounties = [], headings = [], sidebarPick,
 } = Astro.props;
+
+const toc = headings.filter((h) => h.depth === 2);
 
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -60,7 +70,8 @@ const heroIsOurDiagram = Object.prototype.hasOwnProperty.call(diagramMeta, heroS
   schema={schema}
 >
   <article class="wrap section">
-    <div class="prose-wrap">
+    <div class="article-grid">
+    <div class="article-main prose-wrap">
       <Breadcrumbs items={[{ label: sectionLabel, href: sectionHref }, { label: title, href: canonical }]} />
 
       <header class="article-head">
@@ -111,12 +122,53 @@ const heroIsOurDiagram = Object.prototype.hasOwnProperty.call(diagramMeta, heroS
       <BountyOffers keys={bounties} />
 
       <Faq items={faq} />
+    </div>
 
+    <aside class="article-side" aria-label="Article sidebar">
+      {/* Product first: on long guides the contents list would otherwise push
+          the buy button below the fold of the sticky sidebar. */}
+      {sidebarPick && (
+        <div class="side-card"><SidebarProduct pick={sidebarPick} /></div>
+      )}
+      {toc.length >= 3 && (
+        <nav class="side-card toc" aria-labelledby="toc-title">
+          <p class="side-title" id="toc-title">On this page</p>
+          <ol>
+            {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+          </ol>
+        </nav>
+      )}
+      {bounties.length > 0 && <BountyOffers keys={bounties} compact />}
+    </aside>
+    </div>
+
+    <div class="related-wrap prose-wrap">
       <RelatedArticles related={related} currentId={currentId} />
     </div>
   </article>
   <slot name="buybar" />
 </BaseLayout>
+
+<script>
+  // "On this page" highlight: scroll listener + rAF (no IntersectionObserver).
+  const toc = document.querySelector<HTMLElement>('.toc');
+  if (toc) {
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a')];
+    const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+    let queued = false;
+    const update = () => {
+      queued = false;
+      if (!toc.offsetParent) return; // sidebar hidden on narrow screens
+      let cur = -1;
+      heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top <= 110) cur = i; });
+      links.forEach((a, i) => (i === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    };
+    const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule);
+    update();
+  }
+</script>
 
 <style>
   .article-head { margin-top: 1rem; }
@@ -133,4 +185,41 @@ const heroIsOurDiagram = Object.prototype.hasOwnProperty.call(diagramMeta, heroS
 
   /* The lead image is the LCP element — it is eager + high priority, never lazy. */
   .hero-img { border-radius: var(--r); margin-block: 1.75rem; background: var(--paper-2); }
+  /* Tablet and up: cap the hero's height fluidly; contain keeps diagrams whole. */
+  @media (min-width: 48rem) {
+    .hero-img { width: 100%; max-height: clamp(18rem, 36vw, 30rem); object-fit: contain; }
+  }
+
+  /* Sidebar: hidden below 68rem, so phones/tablets render exactly as before. */
+  .article-side { display: none; }
+  @media (min-width: 68rem) {
+    .article-grid {
+      display: grid; align-items: start; justify-content: center;
+      grid-template-columns: minmax(0, var(--max-prose)) var(--side-w);
+      column-gap: var(--col-gap);
+    }
+    .article-grid > .article-main { max-width: none; margin: 0; }
+    .related-wrap { max-width: none; }
+    .article-side {
+      display: flex; flex-direction: column; gap: 1rem;
+      position: sticky; top: 5rem; max-height: calc(100vh - 6.5rem); max-height: calc(100dvh - 6.5rem);
+      overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+      scrollbar-color: var(--rule-hard) transparent; margin-top: 1rem;
+    }
+    :global(.breakout) {
+      width: calc(100% + var(--col-gap)); margin-inline: calc(var(--col-gap) / -2);
+    }
+  }
+  .side-card {
+    background: linear-gradient(180deg, var(--surface), var(--paper-2));
+    border: 1px solid var(--rule); border-radius: var(--r); padding: 1rem 1.1rem;
+  }
+  .side-title { margin: 0 0 .6rem; font-weight: 750; font-size: .95rem; }
+  .toc ol { list-style: none; padding: 0; display: grid; gap: .1rem; }
+  .toc a {
+    display: block; padding: .3rem .6rem; border-left: 2px solid var(--rule);
+    color: var(--ink-2); text-decoration: none; font-size: .9rem; line-height: 1.35;
+  }
+  .toc a:hover { color: var(--ink); }
+  .toc a[aria-current] { color: var(--signal); border-left-color: var(--signal); font-weight: 650; }
 </style>

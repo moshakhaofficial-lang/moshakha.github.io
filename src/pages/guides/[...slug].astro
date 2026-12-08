@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content, remarkPluginFrontmatter } = await render(entry);
+const { Content, remarkPluginFrontmatter, headings } = await render(entry);
 const d = entry.data;
 const section = sectionFor(d.category) ?? { label: 'Buying Guides', href: '/guides/' };
 const path = `/guides/${entry.id}`;
@@ -48,6 +48,8 @@ const schema = [
   related={d.related}
   currentId={`guides/${entry.id}`}
   hasAffiliateLinks={d.picks.length > 0}
+  headings={headings}
+  sidebarPick={topPick}
   bounties={d.bounties}
 >
   {topPick && <TopPick pick={topPick} total={d.picks.length} others={others} />}

@@ -41,7 +41,7 @@ const { pick } = Astro.props;
 
   <p class="best-for"><strong>Best for:</strong> {pick.bestFor}</p>
   {pick.skipIf && <p class="skip-if"><strong>Skip if:</strong> {pick.skipIf}</p>}
-  <p>{pick.summary}</p>
+  <p class="pick-summary">{pick.summary}</p>
 
   <ProsCons pros={pick.pros} cons={pick.cons} />
 
@@ -60,4 +60,25 @@ const { pick } = Astro.props;
   .best-for { color: var(--ink-2); }
   .skip-if { color: var(--bad); font-size: .93rem; }
   .pick :global(.btn--buy) { margin-top: .5rem; }
+
+  /* Tablet and up: photo beside the title/meta/summary block, pros/cons and
+     the button full width below. Image width scales fluidly with the viewport. */
+  @media (min-width: 48rem) {
+    .pick:has(> img) {
+      --pick-img: clamp(11rem, 20vw, 17rem);
+      display: grid; grid-template-columns: var(--pick-img) minmax(0, 1fr);
+      column-gap: clamp(1.25rem, 2.2vw, 2rem); align-items: start;
+    }
+    .pick:has(> img) > .pick-head { grid-column: 2; grid-row: 1; }
+    .pick:has(> img) > img {
+      grid-column: 1; grid-row: 1 / span 4; margin: 0;
+      width: 100%; height: auto; max-height: calc(var(--pick-img) * 1.05);
+      object-fit: contain; background: #eef0f3; padding: .5rem;
+    }
+    .pick:has(> img) > .best-for,
+    .pick:has(> img) > .skip-if,
+    .pick:has(> img) > .pick-summary { grid-column: 2; margin-top: .7rem; }
+    .pick:has(> img) > :global(.proscons),
+    .pick:has(> img) > :global(.btn) { grid-column: 1 / -1; }
+  }
 </style>

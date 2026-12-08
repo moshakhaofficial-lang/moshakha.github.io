@@ -3,9 +3,11 @@ import { bounties } from '../config/site';
 
 export interface Props {
   keys: string[];
+  /** Sidebar variant: smaller padding, heading + one-line text + link-style button. */
+  compact?: boolean;
 }
 
-const { keys } = Astro.props;
+const { keys, compact = false } = Astro.props;
 // The Prime offer is worded around Christmas shipping, so it only appears on
 // pages built in November and December; the next rebuild after that drops it.
 const month = new Date().getMonth();
@@ -17,14 +19,14 @@ const offers = keys
 const category = Astro.url.pathname.split('/').filter(Boolean)[0] ?? 'other';
 ---
 {offers.length > 0 && (
-  <div class="bounties">
+  <div class:list={['bounties', { 'bounties--compact': compact }]}>
     {offers.map((o) => (
       <aside class="bounty">
-        <p class="eyebrow">Amazon offer</p>
-        <h2 class="bounty__h">{o.heading}</h2>
+        {!compact && <p class="eyebrow">Amazon offer</p>}
+        {compact ? <h3 class="bounty__h">{o.heading}</h3> : <h2 class="bounty__h">{o.heading}</h2>}
         <p class="bounty__t">{o.text}</p>
         <a
-          class="btn btn--ghost"
+          class:list={['btn', compact ? 'btn--link' : 'btn--ghost']}
           href={o.href}
           target="_blank"
           rel="nofollow sponsored noopener"
@@ -51,4 +53,16 @@ const category = Astro.url.pathname.split('/').filter(Boolean)[0] ?? 'other';
   .bounty__t { font-size: .92rem; color: var(--ink-2); margin: 0 0 .8rem; }
   .bounty .btn { width: 100%; text-align: center; }
   @media (min-width: 40rem) { .bounty .btn { width: auto; } }
+  .bounties--compact { gap: .6rem; margin-block: 0; }
+  .bounties--compact .bounty { padding: .7rem .85rem; border-radius: var(--r-sm); }
+  .bounties--compact .bounty__h { font-size: .95rem; margin: 0 0 .2rem; letter-spacing: -.01em; }
+  .bounties--compact .bounty__t {
+    font-size: .85rem; margin: 0 0 .3rem;
+    display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .bounties--compact .btn--link {
+    width: auto; min-height: 0; padding: 0; border: 0; background: none; border-radius: 0;
+    font-family: var(--body); font-weight: 650; font-size: .88rem; color: var(--signal); justify-content: flex-start;
+  }
+  .bounties--compact .btn--link:hover { color: var(--signal-dark); text-decoration: underline; }
 </style>
