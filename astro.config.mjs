@@ -59,7 +59,11 @@ export default defineConfig({
   build: {
     // Emit /guides/foo/index.html so URLs stay extensionless and match the old site.
     format: 'directory',
-    inlineStylesheets: 'auto',
+    // Always inline CSS into each page. GitHub Pages lets browsers cache HTML
+    // for 10 minutes and every deploy deletes the previous hashed /_astro/*.css,
+    // so a cached page pointing at the old file rendered unstyled right after a
+    // deploy. Inlined CSS can't go missing (and saves a render-blocking request).
+    inlineStylesheets: 'always',
   },
   image: {
     responsiveStyles: true,

@@ -134,7 +134,7 @@ faq:
   - q: "Do Bluetooth scanners need a subscription?"
     a: "It depends on the app. BlueDriver and Veepeak with Car Scanner list no subscription for basic use, while some apps charge for premium features and the Carista EVO listing says a subscription is required. Read the app terms before you pair."
   - q: "Can a scanner drain my battery if I leave it plugged in?"
-    a: "A Bluetooth adapter draws a small current, and on some cars the OBD port stays powered with the ignition off. Unplug it if the car sits for weeks. If your car already has battery trouble, our guide to [when to replace a car battery](/blog/car-battery-when-to-replace/) explains the signs."
+    a: "A Bluetooth adapter draws a small current, and on some cars the OBD port stays powered with the ignition off. Unplug it if the car sits for weeks. If your car already has battery trouble, our guide to when to replace a car battery explains the signs."
 ---
 
 OBD2 scanners are sold on coverage: all cars since 1996, thousands of models, 7,000 issues diagnosed. Those numbers tell you the plug will fit. They say nothing about what the scanner can read once it is plugged in.
