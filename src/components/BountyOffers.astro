@@ -1,0 +1,54 @@
+---
+import { bounties } from '../config/site';
+
+export interface Props {
+  keys: string[];
+}
+
+const { keys } = Astro.props;
+// The Prime offer is worded around Christmas shipping, so it only appears on
+// pages built in November and December; the next rebuild after that drops it.
+const month = new Date().getMonth();
+const inSeason = (k: string) => k !== 'prime' || month === 10 || month === 11;
+const offers = keys
+  .filter(inSeason)
+  .flatMap((k) => (k in bounties ? [{ key: k, ...bounties[k as keyof typeof bounties] }] : []));
+// First path segment (e.g. 'guides', 'reviews') as the click's category, as in AffiliateButton.
+const category = Astro.url.pathname.split('/').filter(Boolean)[0] ?? 'other';
+---
+{offers.length > 0 && (
+  <div class="bounties">
+    {offers.map((o) => (
+      <aside class="bounty">
+        <p class="eyebrow">Amazon offer</p>
+        <h2 class="bounty__h">{o.heading}</h2>
+        <p class="bounty__t">{o.text}</p>
+        <a
+          class="btn btn--ghost"
+          href={o.href}
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          data-affiliate={`bounty-${o.key}`}
+          data-product={o.button}
+          data-category={category}
+          data-position="bounty"
+        >
+          {o.button} <span aria-hidden="true">&rarr;</span>
+        </a>
+      </aside>
+    ))}
+  </div>
+)}
+
+<style>
+  .bounties { display: grid; gap: .9rem; margin-block: 2rem; }
+  .bounty {
+    background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r);
+    padding: 1rem 1.1rem;
+  }
+  .bounty .eyebrow { margin: 0; }
+  .bounty__h { font-size: 1.1rem; margin: .3rem 0 .4rem; }
+  .bounty__t { font-size: .92rem; color: var(--ink-2); margin: 0 0 .8rem; }
+  .bounty .btn { width: 100%; text-align: center; }
+  @media (min-width: 40rem) { .bounty .btn { width: auto; } }
+</style>

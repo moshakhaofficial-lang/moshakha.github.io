@@ -5,6 +5,8 @@ targetKeyword: "gifts for motorcycle riders"
 category: "motorcycle"
 publishDate: 2026-11-27
 author: "Moshakha Editorial"
+bounties:
+  - "prime"
 image: "../../assets/images/rider-gift-fit-checks.webp"
 imageAlt: "Checklist of compatibility checks before buying a motorcycle gift: battery maintainer, phone mount and inflator"
 related:

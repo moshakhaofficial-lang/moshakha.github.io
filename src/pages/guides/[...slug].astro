@@ -48,6 +48,7 @@ const schema = [
   related={d.related}
   currentId={`guides/${entry.id}`}
   hasAffiliateLinks={d.picks.length > 0}
+  bounties={d.bounties}
 >
   {topPick && <TopPick pick={topPick} total={d.picks.length} others={others} />}
   <ComparisonTable picks={d.picks} note={d.comparisonNote} />

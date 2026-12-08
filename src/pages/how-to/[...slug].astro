@@ -59,6 +59,7 @@ const schema = [
   related={d.related}
   currentId={`how-to/${entry.id}`}
   hasAffiliateLinks={!!rec || (entry.body ?? "").includes("<AffiliateButton")}
+  bounties={d.bounties}
 >
   {stats.length > 0 && (
     <ul class="quick-take" slot="after-head" aria-label="Quick take">

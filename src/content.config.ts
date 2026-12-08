@@ -17,6 +17,8 @@ const base = ({ image }: SchemaContext) => ({
   publishDate: z.coerce.date(),
   updatedDate: z.coerce.date().optional(),
   author: z.string().default('Moshakha Editorial'),
+  /** Amazon Associates bounty offers to show after the article body. */
+  bounties: z.array(z.enum(['prime', 'audible-trial', 'audible-gift'])).default([]),
   image: image().optional(),
   /** Required whenever an image is set — enforced by superRefine below. */
   imageAlt: z.string().optional(),

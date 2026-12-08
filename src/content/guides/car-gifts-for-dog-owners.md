@@ -4,6 +4,8 @@ description: "A dog in the car means hair in the fabric, mud on the mats and wet
 targetKeyword: "car gifts for dog owners"
 publishDate: 2026-11-21
 author: "Moshakha Editorial"
+bounties:
+  - "prime"
 image: "../../assets/images/product-motortrend-spillguard.jpg"
 imageAlt: "Motor Trend SpillGuard waterproof seat covers, the top car gift for dog owners"
 related:

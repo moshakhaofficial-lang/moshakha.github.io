@@ -4,6 +4,8 @@ description: "Cold weather flattens batteries, drops tire pressure and fills foo
 targetKeyword: "winter car gifts"
 publishDate: 2026-11-21
 author: "Moshakha Editorial"
+bounties:
+  - "prime"
 image: "../../assets/images/product-weathertech-universal-mats.jpg"
 imageAlt: "WeatherTech all-weather floor mats, one of the winter car gifts"
 related:

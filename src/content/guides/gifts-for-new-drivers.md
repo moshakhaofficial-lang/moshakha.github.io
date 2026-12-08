@@ -4,6 +4,9 @@ description: "A new driver's first car comes with no jump starter, no inflator a
 targetKeyword: "gifts for new drivers"
 publishDate: 2026-11-21
 author: "Moshakha Editorial"
+bounties:
+  - "prime"
+  - "audible-trial"
 image: "../../assets/images/product-viofo-a119mini2.jpg"
 imageAlt: "VIOFO A119 Mini 2 dash cam, one of the gifts for new drivers"
 related:

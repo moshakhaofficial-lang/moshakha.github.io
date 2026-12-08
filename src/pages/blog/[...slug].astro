@@ -43,6 +43,7 @@ const schema = [
   related={d.related}
   currentId={`blog/${entry.id}`}
   hasAffiliateLinks={!!rec || (entry.body ?? "").includes("<AffiliateButton")}
+  bounties={d.bounties}
 >
   <Content />
   {rec && <RecommendedProduct slot="after-prose" pick={rec.pick} guideHref={rec.guideHref} guideTitle={rec.guideTitle} />}

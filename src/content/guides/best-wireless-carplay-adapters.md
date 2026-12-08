@@ -4,6 +4,8 @@ description: "Wireless CarPlay and Android Auto adapters for cars that only have
 targetKeyword: "best wireless carplay adapter"
 publishDate: 2026-11-21
 author: "Moshakha Editorial"
+bounties:
+  - "audible-trial"
 image: "../../assets/images/carplay-adapter-requirement.webp"
 imageAlt: "How a wireless CarPlay adapter works: it only converts a car that already has wired CarPlay or Android Auto"
 related:

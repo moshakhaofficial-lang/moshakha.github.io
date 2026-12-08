@@ -5,6 +5,8 @@ targetKeyword: "gifts for cyclists"
 category: "cycling"
 publishDate: 2026-11-27
 author: "Moshakha Editorial"
+bounties:
+  - "prime"
 image: "../../assets/images/cyclist-gift-fit-checks.webp"
 imageAlt: "Checklist of compatibility checks before buying a cycling gift: trainer, radar light, trunk rack and inflator"
 related:

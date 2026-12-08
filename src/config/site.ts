@@ -56,3 +56,28 @@ export const nav = [
 /** Shown wherever affiliate links appear, as Amazon Associates requires. */
 export const AFFILIATE_DISCLOSURE =
   'Moshakha is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you.';
+
+const bountyHref = (landing: string) =>
+  monetization.amazonTrackingId ? `${landing}?tag=${monetization.amazonTrackingId}` : landing;
+
+/** Amazon Associates bounty (flat-fee sign-up) offers. Articles opt in via `bounties` frontmatter. */
+export const bounties = {
+  prime: {
+    href: bountyHref('https://www.amazon.com/prime'),
+    heading: 'Ordering close to Christmas?',
+    text: 'Prime members get faster shipping on eligible items, and Amazon offers a free Prime trial to eligible customers. Either way, check the delivery date on the listing before you order.',
+    button: 'Try Prime free',
+  },
+  'audible-trial': {
+    href: bountyHref('https://www.amazon.com/hz/audible/mlp'),
+    heading: 'Long drive ahead?',
+    text: 'Audiobooks make long drives go faster. Audible offers a free trial to eligible new members, and you can cancel before it ends.',
+    button: 'Try Audible free',
+  },
+  'audible-gift': {
+    href: bountyHref('https://www.amazon.com/hz/audible/gift-membership-detail'),
+    heading: 'For the driver who has everything',
+    text: 'An Audible gift membership works in any car with a phone connection, and there is nothing to fit or return.',
+    button: 'See Audible gift memberships',
+  },
+} as const;

@@ -3,6 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import RelatedArticles from '../components/RelatedArticles.astro';
 import DisclosureBanner from '../components/DisclosureBanner.astro';
+import BountyOffers from '../components/BountyOffers.astro';
 import Faq from '../components/Faq.astro';
 import { Image } from 'astro:assets';
 import diagramMeta from '../data/diagrams.json';
@@ -26,12 +27,15 @@ export interface Props {
   currentId: string;
   /** Show the affiliate disclosure banner (any page with buy links must). */
   hasAffiliateLinks?: boolean;
+  /** Bounty offer keys (see config/site.ts). Non-empty also forces the disclosure banner. */
+  bounties?: string[];
 }
 
 const {
   title, description, canonical, sectionLabel, sectionHref,
   publishDate, updatedDate, author, image, imageAlt, readingMinutes,
   schema, faq = [], related = [], currentId, hasAffiliateLinks = false,
+  bounties = [],
 } = Astro.props;
 
 const fmt = (d: Date) =>
@@ -76,7 +80,7 @@ const heroIsOurDiagram = Object.prototype.hasOwnProperty.call(diagramMeta, heroS
 
       <slot name="after-head" />
 
-      {hasAffiliateLinks && <DisclosureBanner />}
+      {(hasAffiliateLinks || bounties.length > 0) && <DisclosureBanner />}
 
       {image && (
         <Image
@@ -103,6 +107,8 @@ const heroIsOurDiagram = Object.prototype.hasOwnProperty.call(diagramMeta, heroS
       </div>
 
       <slot name="after-prose" />
+
+      <BountyOffers keys={bounties} />
 
       <Faq items={faq} />
 

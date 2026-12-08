@@ -4,6 +4,9 @@ description: "Most car gifts are boxed kits sold on piece count. Six gifts that 
 targetKeyword: "best car gifts"
 publishDate: 2026-11-21
 author: "Moshakha Editorial"
+bounties:
+  - "prime"
+  - "audible-gift"
 image: "../../assets/images/product-noco-boost.jpg"
 imageAlt: "NOCO Boost GB40 jump starter, the top pick among the best car gifts"
 related:
