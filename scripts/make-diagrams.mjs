@@ -1590,6 +1590,197 @@ diagrams['pre-rinse-sequence'] = steps(
       'One compatibility check per item before you buy',
       b);
   }
+
+  /* ---------- Batch: Dec 2026 mechanism diagrams ---------- */
+
+  /* 1. Ice scraper blade and grit */
+  {
+    let b = '';
+    const blade = (x, y) => `<polygon points="${x},${y - 100} ${x + 40},${y - 100} ${x + 150},${y} ${x + 112},${y}" fill="${C.ink}"/>`;
+    const panel = (x, color, bg, head, cap, grit) => {
+      let s = headCard(x, 150, 530, 252, color, bg, head);
+      s += t(x + 26, 234, cap, 17, color, { bold: 1 });
+      const gy = 350;
+      s += `<rect x="${x + 30}" y="${gy}" width="470" height="18" fill="${C.ink2}" rx="3"/>` + t(x + 36, gy + 36, 'GLASS', 13, C.ink3, { bold: 1, ls: 1.2 });
+      s += blade(x + 130, gy);
+      if (grit) {
+        s += `<circle cx="${x + 252}" cy="${gy - 6}" r="6" fill="${C.bad}"/>`;
+        s += `<line x1="${x + 252}" y1="${gy + 2}" x2="${x + 470}" y2="${gy + 2}" stroke="${C.bad}" stroke-width="3" stroke-linecap="round"/>`;
+        s += t(x + 390, gy - 16, 'Scratch', 16, C.bad, { bold: 1, anchor: 'middle' });
+        s += t(x + 266, gy - 18, 'Grit', 16, C.bad, { bold: 1 });
+      } else {
+        s += `<rect x="${x + 262}" y="${gy - 14}" width="210" height="14" rx="3" fill="${C.line}" stroke="${C.ink3}" stroke-width="2" stroke-dasharray="6 5"/>`;
+        s += t(x + 367, gy - 24, 'Clean ice', 16, C.ink2, { bold: 1, anchor: 'middle' });
+      }
+      return s;
+    };
+    b += panel(56, C.bad, C.badBg, 'Grit trapped under the blade', 'Any blade drags it across the glass', true);
+    b += panel(614, C.good, C.goodBg, 'Clean blade, clean ice', 'Nothing hard to drag', false);
+    b += checkCard(56, 424, 346, 164, 1, 'Brass or plastic', 'On clean ice either blade glides. Keep the blade and glass free of grit.', 32);
+    b += checkCard(427, 424, 346, 164, 2, 'Soften thick ice first', 'Run the defroster or spray a de-icer, then scrape. Less force, less risk.', 32);
+    b += checkCard(798, 424, 346, 164, 3, 'Soft head on paint', 'For snow on paint, use a foam or soft head. Keep hard blades for glass.', 32);
+    diagrams['ice-scraper-blade-grit'] = frame(
+      'Why an ice scraper scratches glass',
+      'Trapped grit does the scratching, whatever the blade is made of',
+      b);
+  }
+
+  /* 2. Battery charger stages */
+  {
+    let b = '';
+    const chart = (x, color, bg, head, cap, pts, marks) => {
+      let s = headCard(x, 150, 530, 282, color, bg, head) + t(x + 26, 234, cap, 17, color, { bold: 1 });
+      s += `<line x1="${x + 50}" y1="252" x2="${x + 50}" y2="390" stroke="${C.ink3}" stroke-width="2"/><line x1="${x + 50}" y1="390" x2="${x + 490}" y2="390" stroke="${C.ink3}" stroke-width="2"/>`;
+      s += t(x + 60, 268, 'Current', 14, C.ink3, { bold: 1, ls: 1.2 });
+      s += `<polyline points="${pts.map(([px, py]) => `${x + px},${py}`).join(' ')}" fill="none" stroke="${color}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
+      s += marks(x);
+      return s;
+    };
+    b += chart(56, C.good, C.goodBg, 'Smart charger', 'Stages step the current down', [[50, 300], [190, 300], [340, 350], [490, 350]], x =>
+      `<line x1="${x + 190}" y1="260" x2="${x + 190}" y2="390" stroke="${C.line}" stroke-width="2" stroke-dasharray="4 5"/><line x1="${x + 340}" y1="260" x2="${x + 340}" y2="390" stroke="${C.line}" stroke-width="2" stroke-dasharray="4 5"/>` +
+      t(x + 120, 416, 'Bulk', 16, C.ink2, { anchor: 'middle', bold: 1 }) + t(x + 265, 416, 'Absorption', 16, C.ink2, { anchor: 'middle', bold: 1 }) + t(x + 415, 416, 'Float / maintain', 16, C.ink2, { anchor: 'middle', bold: 1 }));
+    b += chart(614, C.bad, C.badBg, 'Plain charger', 'Keeps pushing after the battery is full', [[50, 330], [490, 330]], x =>
+      t(x + 270, 312, 'Same current, whatever the battery needs', 15, C.ink2, { anchor: 'middle' }) +
+      t(x + 270, 416, 'Time', 16, C.ink2, { anchor: 'middle', bold: 1 }));
+    b += box(56, 452, 420, 136) + t(80, 488, 'Amps set speed, not safety', 20, C.ink, { bold: 1 }) + wrap('Higher amps charge faster. The stages and cut-offs are what protect the battery.', 80, 518, 40, 17, C.ink2);
+    b += box(500, 452, 644, 136) + t(524, 488, 'Match the mode to the battery type', 20, C.ink, { bold: 1 });
+    ['Flooded', 'AGM', 'Lithium'].forEach((l, i) => {
+      const x = 524 + i * 204;
+      b += box(x, 502, 190, 46, { fill: C.brandLight, stroke: C.brand }) + t(x + 95, 533, l, 18, C.brand, { anchor: 'middle', bold: 1 });
+    });
+    b += t(524, 574, 'Each type has its own profile. A wrong one can undercharge or damage it.', 15, C.ink2);
+    diagrams['battery-charger-stages'] = frame(
+      'Smart charger stages vs a plain charger',
+      'Stages taper the current as the battery fills. A plain charger just keeps pushing',
+      b);
+  }
+
+  /* 3. Wax vs spray coating vs ceramic */
+  {
+    let b = '';
+    const col = (i, head, sub, thick, life, lifeText, color) => {
+      const x = 56 + i * 371, w = 346;
+      let s = box(x, 150, w, 300, { stroke: color, sw: 2.5 }) + t(x + 24, 192, head, 21, color, { bold: 1 }) + t(x + 24, 218, sub, 16, C.ink2);
+      s += t(x + 24, 256, 'COAT THICKNESS', 13, C.ink3, { bold: 1, ls: 1.2 });
+      s += `<rect x="${x + 24}" y="${300 - thick}" width="${w - 48}" height="${thick}" fill="${color}"/>`;
+      s += `<rect x="${x + 24}" y="300" width="${w - 48}" height="22" fill="${C.ink2}" rx="3"/>` + t(x + 30, 316, 'PAINT', 12, '#fff', { bold: 1, ls: 1.2 });
+      s += t(x + 24, 360, 'LIFESPAN', 13, C.ink3, { bold: 1, ls: 1.2 });
+      s += box(x + 24, 372, w - 48, 22, { stroke: C.line, rx: 6, fill: C.bg }) + `<rect x="${x + 24}" y="372" width="${(w - 48) * life}" height="22" rx="6" fill="${color}"/>`;
+      s += t(x + 24, 430, lifeText, 22, color, { bold: 1 });
+      return s;
+    };
+    b += col(0, 'Wax', 'Thin layer, easy to apply', 4, 0.18, 'Weeks', C.ink3);
+    b += col(1, 'Spray sealant', 'Thin layer, spray ceramic too', 7, 0.5, 'Months', C.accent);
+    b += col(2, 'True ceramic coating', 'Thicker layer, prep and cure', 18, 1, 'Years', C.brand);
+    b += box(56, 474, 1088, 114, { fill: C.brandLight, stroke: C.brand });
+    b += t(86, 514, 'Prep decides how well any of them bonds', 21, C.brand, { bold: 1 });
+    b += t(86, 546, 'Wash, decontaminate and strip old product first. A coat on a dirty surface bonds poorly.', 17, C.ink2);
+    diagrams['spray-coating-vs-ceramic'] = frame(
+      'Wax, spray coating or ceramic',
+      'Thickness and lifespan in relative terms: a thicker layer lasts longer and needs more prep',
+      b);
+  }
+
+  /* 4. Motorcycle cover moisture */
+  {
+    let b = '';
+    const panel = (x, color, bg, head, cap, vented) => {
+      let s = headCard(x, 150, 530, 270, color, bg, head) + t(x + 26, 234, cap, 17, color, { bold: 1 });
+      const gy = 392;
+      s += `<path d="M${x + 60} ${gy} C${x + 60} 250 ${x + 470} 250 ${x + 470} ${gy} Z" fill="${C.card}" stroke="${color}" stroke-width="3"/>`;
+      s += `<line x1="${x + 30}" y1="${gy}" x2="${x + 500}" y2="${gy}" stroke="${C.ink2}" stroke-width="3"/>`;
+      s += `<circle cx="${x + 180}" cy="${gy - 22}" r="20" fill="none" stroke="${C.ink2}" stroke-width="5"/><circle cx="${x + 350}" cy="${gy - 22}" r="20" fill="none" stroke="${C.ink2}" stroke-width="5"/>`;
+      s += `<rect x="${x + 180}" y="${gy - 64}" width="170" height="22" rx="6" fill="${C.ink2}"/>`;
+      if (!vented) {
+        [[150, 330], [215, 312], [290, 306], [365, 312], [410, 336]].forEach(([dx, dy]) => { s += `<circle cx="${x + dx}" cy="${dy}" r="5" fill="${C.bad}"/>`; });
+        s += `<circle cx="${x + 235}" cy="${gy - 52}" r="4" fill="${C.bad}"/><circle cx="${x + 300}" cy="${gy - 40}" r="4" fill="${C.bad}"/>`;
+        s += t(x + 265, 266, 'Droplets form inside', 15, C.bad, { anchor: 'middle', bold: 1 });
+      } else {
+        [190, 265, 340].forEach(dx => {
+          s += `<line x1="${x + dx}" y1="326" x2="${x + dx}" y2="296" stroke="${C.good}" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8"/>`;
+          s += `<polygon points="${x + dx},282 ${x + dx - 7},296 ${x + dx + 7},296" fill="${C.good}"/>`;
+        });
+        s += t(x + 265, 266, 'Vents + breathable fabric', 15, C.good, { anchor: 'middle', bold: 1 });
+      }
+      return s;
+    };
+    b += panel(56, C.bad, C.badBg, 'Sealed cover', 'Trapped moisture condenses and corrodes', false);
+    b += panel(614, C.good, C.goodBg, 'Vented, breathable cover', 'Moisture escapes and the bike stays dry', true);
+    b += checkCard(56, 442, 530, 146, 1, 'Heat-resistant exhaust panel', 'Fabric over a hot exhaust can melt. A heat-resistant panel there, and let the bike cool first.', 48);
+    b += checkCard(614, 442, 530, 146, 2, 'Straps against wind', 'A loose cover flaps and rubs the paint, and can blow off. Straps keep it still.', 48);
+    diagrams['motorcycle-cover-moisture'] = frame(
+      'Why a sealed bike cover traps moisture',
+      'Damp air condenses under a sealed cover. Vents and breathable fabric let it out',
+      b);
+  }
+
+  /* 5. Floor pump gauge range */
+  {
+    let b = '';
+    const row = (y, head, sub, zoneW, cap, color) => {
+      let s = box(56, y, 1088, 124);
+      s += t(80, y + 56, head, 19, C.ink, { bold: 1 }) + t(80, y + 82, sub, 15, C.ink3);
+      s += `<rect x="300" y="${y + 36}" width="${zoneW}" height="48" rx="6" fill="${C.brandLight}" stroke="${C.brand}" stroke-width="2"/>`;
+      s += t(304, y + 29, 'Your riding range', 14, C.brand, { bold: 1 });
+      for (let i = 0; i <= 40; i++) {
+        const x = 300 + i * 20, tall = i % 5 === 0;
+        s += `<line x1="${x}" y1="${y + 44}" x2="${x}" y2="${y + (tall ? 72 : 60)}" stroke="${C.ink2}" stroke-width="2"/>`;
+      }
+      s += t(300, y + 108, cap, 17, color, { bold: 1 });
+      return s;
+    };
+    b += row(150, 'High-range gauge', 'Tops out at a high number', 100, 'Low-pressure riding sits in a few marks, so small changes are hard to read', C.bad);
+    b += row(288, 'Lower-range gauge', 'Marks packed where you ride', 500, 'The same pressures spread across many marks, so you can set them closely', C.good);
+    b += checkCard(56, 430, 346, 158, 1, 'Match range to riding', 'Low-pressure MTB and gravel want a low-range gauge. Road riders can use a higher one.', 34);
+    b += checkCard(427, 430, 346, 158, 2, 'Volume vs pressure pump', 'High-volume: fewer strokes for wide tires. High-pressure: easier strokes at road pressures.', 34);
+    b += checkCard(798, 430, 346, 158, 3, 'Head seals both valves', 'It should fit Presta and Schrader and lock on without hissing air.', 34);
+    diagrams['floor-pump-gauge-range'] = frame(
+      'Floor pump gauge: range matters',
+      'A gauge that tops out high packs your riding pressures into a few coarse marks',
+      b);
+  }
+
+  /* 6. Helmet comms: Bluetooth vs mesh */
+  {
+    let b = '';
+    const rider = (cx, cy, n, o = {}) =>
+      `<circle cx="${cx}" cy="${cy}" r="24" fill="${o.fill ?? C.card}" stroke="${o.stroke ?? C.ink}" stroke-width="3"${o.dash ? ' stroke-dasharray="6 5"' : ''}/>` + t(cx, cy + 6, 'R' + n, 17, o.stroke ?? C.ink, { anchor: 'middle', bold: 1 });
+    const link = (x1, y1, x2, y2, color, dash) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="3.5"${dash ? ' stroke-dasharray="7 6"' : ''}/>`;
+    const bt = x => {
+      let s = headCard(x, 150, 530, 270, C.bad, C.badBg, 'Bluetooth intercom') + t(x + 26, 234, 'Riders link in pairs, one after another', 17, C.bad, { bold: true });
+      const xs = [70, 190, 340, 460].map(v => x + v - 10), y = 316;
+      s += link(xs[0] + 24, y, xs[1] - 24, y, C.ink) + link(xs[1] + 24, y, xs[2] - 24, y, C.bad, true) + link(xs[2] + 24, y, xs[3] - 24, y, C.ink);
+      xs.forEach((cx, i) => { s += rider(cx, y, i + 1, i > 1 ? { stroke: C.ink3, dash: true } : {}); });
+      const mx = (xs[1] + xs[2]) / 2;
+      s += t(mx, y + 8, '✕', 24, C.bad, { anchor: 'middle', bold: 1 });
+      s += t(mx, y - 34, 'Link drops', 15, C.bad, { anchor: 'middle', bold: 1 });
+      s += t(x + 265, 392, 'R3 and R4 lose the chain', 17, C.bad, { anchor: 'middle', bold: 1 });
+      return s;
+    };
+    const mesh = x => {
+      let s = headCard(x, 150, 530, 270, C.good, C.goodBg, 'Mesh intercom') + t(x + 26, 234, 'Riders join a group and the network re-forms', 17, C.good, { bold: true });
+      const p = { 1: [x + 90, 322], 2: [x + 215, 277], 3: [x + 215, 362], 4: [x + 340, 322], 5: [x + 450, 322] };
+      const L = (a, c, color, dash) => link(p[a][0], p[a][1], p[c][0], p[c][1], color, dash);
+      s += L(1, 2, C.bad, true) + L(2, 3, C.bad, true) + L(2, 4, C.bad, true) + L(1, 3, C.good) + L(3, 4, C.good) + L(4, 5, C.good);
+      Object.entries(p).forEach(([n, [cx, cy]]) => { s += rider(cx, cy, n, n === '2' ? { stroke: C.bad, dash: true } : {}); });
+      s += t(p[2][0] + 36, p[2][1] - 14, 'Drops out', 15, C.bad, { bold: 1 });
+      s += t(x + 265, 410, 'The others stay linked', 17, C.good, { anchor: 'middle', bold: 1 });
+      return s;
+    };
+    b += bt(56) + mesh(614);
+    b += box(56, 442, 1088, 146);
+    b += t(86, 488, 'Stated range assumes line of sight', 21, C.ink, { bold: 1 });
+    b += wrap('Hills, buildings, traffic and other riders cut it. Treat the figure on the box as a best case, not a promise.', 86, 522, 56, 17, C.ink2);
+    b += `<line x1="760" y1="560" x2="1120" y2="560" stroke="${C.ink2}" stroke-width="3"/>`;
+    b += `<polygon points="890,560 940,486 990,560" fill="${C.line}" stroke="${C.ink3}" stroke-width="2.5"/>`;
+    b += `<circle cx="790" cy="546" r="9" fill="${C.brand}"/><circle cx="1090" cy="546" r="9" fill="${C.brand}"/>`;
+    b += `<line x1="802" y1="530" x2="1078" y2="530" stroke="${C.bad}" stroke-width="3" stroke-dasharray="8 7"/>`;
+    b += t(940, 474, 'Terrain blocks the link', 15, C.bad, { anchor: 'middle', bold: 1 });
+    diagrams['helmet-comms-mesh-vs-bluetooth'] = frame(
+      'Bluetooth intercom vs mesh for riders',
+      'Pairs chain and break at a dropped link. A mesh group re-forms around it',
+      b);
+  }
 }
 
 await mkdir(OUT, { recursive: true });

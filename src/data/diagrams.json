@@ -410,5 +410,29 @@
  "rider-gift-fit-checks": {
   "title": "Check before you buy a motorcycle gift",
   "sub": "One compatibility check per item before you buy"
+ },
+ "ice-scraper-blade-grit": {
+  "title": "Why an ice scraper scratches glass",
+  "sub": "Trapped grit does the scratching, whatever the blade is made of"
+ },
+ "battery-charger-stages": {
+  "title": "Smart charger stages vs a plain charger",
+  "sub": "Stages taper the current as the battery fills. A plain charger just keeps pushing"
+ },
+ "spray-coating-vs-ceramic": {
+  "title": "Wax, spray coating or ceramic",
+  "sub": "Thickness and lifespan in relative terms: a thicker layer lasts longer and needs more prep"
+ },
+ "motorcycle-cover-moisture": {
+  "title": "Why a sealed bike cover traps moisture",
+  "sub": "Damp air condenses under a sealed cover. Vents and breathable fabric let it out"
+ },
+ "floor-pump-gauge-range": {
+  "title": "Floor pump gauge: range matters",
+  "sub": "A gauge that tops out high packs your riding pressures into a few coarse marks"
+ },
+ "helmet-comms-mesh-vs-bluetooth": {
+  "title": "Bluetooth intercom vs mesh for riders",
+  "sub": "Pairs chain and break at a dropped link. A mesh group re-forms around it"
  }
 }
