@@ -39,14 +39,17 @@ const bySlug = new Map(allGuides.map((g) => [g.id, g]));
  * haven't researched).
  */
 const GOALS = [
-  { id: 'wash', label: 'Wash it', hint: 'Mitts and soap', guides: ['best-car-wash-mitts', 'best-car-wash-soap'] },
-  { id: 'dry', label: 'Dry it', hint: 'Towels, matched to your car', guides: ['best-car-drying-towels'] },
-  { id: 'interior', label: 'Clean the interior', hint: 'Vacuum, dash, leather, glass', guides: ['best-car-interior-cleaning-products'] },
+  { id: 'wash', label: 'Wash it', hint: 'Mitts, soap, brushes, pressure washers', guides: ['best-car-wash-mitts', 'best-car-wash-soap', 'best-car-detailing-brushes', 'best-pressure-washers-for-cars'] },
+  { id: 'dry', label: 'Dry it', hint: 'Towels, matched to your car', askSize: true, guides: ['best-car-drying-towels', 'best-microfiber-towels-for-cars'] },
+  { id: 'interior', label: 'Clean the interior', hint: 'Vacuums, dash, leather, glass', guides: ['best-car-vacuums', 'best-car-interior-cleaning-products'] },
   { id: 'paint', label: 'Protect the paint', hint: 'No ranked picks yet — technique guides', guides: [], howTo: ['how-to-use-a-clay-bar', 'how-to-avoid-swirl-marks'] },
-  { id: 'wheels', label: 'Clean wheels & tires', hint: 'Dressing and stripping old build-up', guides: ['best-tire-shine'] },
-  { id: 'emergency', label: 'Prep for a breakdown', hint: 'Jump starters, inflators', guides: ['best-jump-starters', 'best-tire-inflators'] },
-  { id: 'convenience', label: 'Accessorize the car', hint: 'Mounts, organizers, mats', guides: ['best-car-phone-mounts', 'best-trunk-organizers', 'best-car-floor-mats'] },
-  { id: 'tech', label: 'Add tech', hint: 'Dash cams', guides: ['best-dash-cams'] },
+  { id: 'wheels', label: 'Wheels & tires', hint: 'Tire shine and pressure gauges', guides: ['best-tire-shine', 'best-tire-pressure-gauges'] },
+  { id: 'emergency', label: 'Prep for a breakdown', hint: 'Jump starters, inflators, fuel pumps', guides: ['best-jump-starters', 'best-tire-inflators', 'best-car-emergency-kit', 'best-fuel-transfer-pumps'] },
+  { id: 'convenience', label: 'Accessorize the car', hint: 'Mounts, organizers, mats, seat covers, sun shades, bike racks', askSize: true, guides: ['best-car-phone-mounts', 'best-trunk-organizers', 'best-car-floor-mats', 'best-car-seat-covers', 'best-windshield-sun-shades', 'best-car-bike-racks'] },
+  { id: 'tech', label: 'Add tech', hint: 'Dash cams, CarPlay adapters, OBD2 scanners', guides: ['best-dash-cams', 'dash-cam-memory-cards', 'best-wireless-carplay-adapters', 'best-obd2-scanners'] },
+  { id: 'power', label: 'Power on the go', hint: 'Car chargers and portable power stations', guides: ['best-usb-c-car-chargers', 'best-portable-power-stations'] },
+  { id: 'cycling', label: 'Gear up a bike', hint: 'Lights, indoor trainers, bike computers', guides: ['best-bike-lights', 'best-indoor-bike-trainers', 'best-bike-computers'] },
+  { id: 'motorcycle', label: 'Gear up a motorcycle', hint: 'Phone mounts and battery tenders', guides: ['best-motorcycle-phone-mounts', 'best-motorcycle-battery-tenders'] },
 ];
 
 const tag = monetization.amazonTrackingId;
@@ -81,8 +84,8 @@ const results = GOALS.map((goal) => ({
   fallback: [] as { href: string; title: string; description: string }[],
   picks: goal.guides.flatMap((guideSlug) => {
     const entry = bySlug.get(guideSlug);
-    if (!entry) return [];
-    return entry.data.picks.map((p) => ({
+    if (!entry || entry.data.draft) return [];
+    return entry.data.picks.filter((p) => p.asin).map((p) => ({
       source: guideSlug,
       sourceTitle: entry.data.title,
       rank: p.rank,
@@ -93,11 +96,15 @@ const results = GOALS.map((goal) => ({
       rating: p.rating,
       price: p.price ?? null,
       bestFor: p.bestFor,
-      size: sizeHint(p.bestFor),
+      // Vehicle size only means something for towels and car accessories; elsewhere
+      // words like 'small' or 'large' in a description would ask a pointless question.
+      size: 'askSize' in goal && goal.askSize ? sizeHint(p.bestFor) : 'any',
       budget: budgetTier(p.price),
       href: p.asin && tag ? `https://${marketplace}/dp/${p.asin}?tag=${tag}&linkCode=ll1&language=en_US` : null,
     }));
-  }),
+  // The same product can appear in two guides of one goal (e.g. a towel in both
+  // towel guides): keep its first appearance only.
+  }).filter((p, i, all) => all.findIndex((q) => q.asin === p.asin) === i),
 }));
 
 // how-to fallback links need the how-to collection, resolved separately since
@@ -115,13 +122,13 @@ for (const goal of GOALS) {
 const dataJson = JSON.stringify(results);
 ---
 <BaseLayout
-  title="Car Gear Finder"
-  description="Pick your goal, vehicle size and budget — get the real, already-vetted picks from our guides that fit, with nothing invented."
+  title="Gear Finder: Car, Bike and Motorcycle Gear Quiz"
+  description="Pick what you need for your car, bike or motorcycle, plus vehicle size and budget, and get the matching picks from our buying guides, with nothing invented."
   canonical="/car-gear-finder"
 >
   <div class="wrap section finder">
     <p class="eyebrow">The 30-second quiz</p>
-    <h1 style="margin-top:.7rem">Car Gear Finder</h1>
+    <h1 style="margin-top:.7rem">Gear Finder</h1>
     <p class="lede">
       Answer a couple of quick questions. Every product you'll see is a real pick from our own guides &mdash;
       same specs, same pros and cons we'd give you if you read the whole article.
