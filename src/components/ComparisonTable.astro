@@ -10,7 +10,7 @@ const showGsm = picks.some((p) => p.gsm);
 const showPrice = picks.some((p) => p.price);
 ---
 {picks.length > 0 && (
-  <section class="compare breakout" aria-labelledby="compare-heading">
+  <section class:list={["compare", "breakout", { "compare--wide": showGsm }]} aria-labelledby="compare-heading">
     <h2 id="compare-heading">At a glance</h2>
     {note && <p class="compare-note">{note}</p>}
     <div class="table-scroll">
@@ -50,32 +50,43 @@ const showPrice = picks.some((p) => p.price);
 <style>
   .compare { margin-top: 2.5rem; }
   .compare-note { margin-top: .45rem; color: var(--ink-2); font-size: .93rem; }
-  .table-scroll td { min-width: 7rem; }
-  .table-scroll td:nth-child(4) { min-width: 11rem; }
+  /* Column sizing: let the table fit its column instead of forcing a sideways
+     scroll. Award badges wrap onto two lines, price stays on one, and only the
+     product and "best for" columns get a floor. */
+  .cmp { width: 100%; }
+  .table-scroll th[scope="row"] { font-weight: 650; min-width: 8.5rem; }
+  .table-scroll td[data-label="Award"] { width: 8.5rem; }
+  .table-scroll td[data-label="Price"],
+  .table-scroll td[data-label="GSM"] { white-space: nowrap; }
+  .table-scroll td[data-label="Best for"] { min-width: 10rem; }
+  .table-scroll td[data-label="Rating"] { white-space: nowrap; }
   .brand-cell { color: var(--ink-3); font-size: .85rem; font-weight: 650; }
-  .table-scroll th[scope="row"] { font-weight: 650; min-width: 11rem; }
   .award {
     display: inline-block; background: var(--signal-tint); color: var(--signal-dark);
-    font-family: var(--body); font-size: .8rem; font-weight: 650;
-    padding: .25rem .7rem; border-radius: 999px; white-space: nowrap;
+    font-family: var(--body); font-size: .8rem; font-weight: 650; line-height: 1.3;
+    padding: .25rem .7rem; border-radius: .9rem;
   }
   .action { white-space: nowrap; }
   .jump { display: block; margin-top: .45rem; font-weight: 600; font-size: .85rem; white-space: nowrap; }
 
-  /* Stacked cards on narrow screens (overrides the .prose table scroll rule). */
-  @media (max-width: 40rem) {
+  /* Stacked cards whenever the table doesn't have room for its columns —
+     decided by the width of the table's own container, not the screen, so it
+     works with or without the desktop sidebar. Tables with a GSM column need
+     more room before switching back to columns. */
+  .compare { container-type: inline-size; }
+  @container (max-width: 50rem) {
     .table-scroll { overflow: visible; border: 0; background: none; }
     .table-scroll table.cmp { display: block; width: 100%; min-width: 0; overflow: visible; background: none; }
     .cmp thead {
       position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
     }
-    .cmp tbody { display: block; }
+    .cmp tbody { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
     .cmp tbody tr {
-      display: block; margin-bottom: 1rem; padding: .9rem 1rem;
+      display: flex; flex-direction: column; padding: .9rem 1rem;
       background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r);
     }
     .cmp tbody th[scope="row"], .cmp tbody td {
-      display: block; min-width: 0; width: 100%; padding: .35rem 0; border: 0;
+      display: block; min-width: 0; width: 100%; padding: .35rem 0; border: 0; white-space: normal;
     }
     .cmp tbody th[scope="row"] { font-size: 1.02rem; padding-top: 0; }
     .cmp tbody td[data-label]::before {
@@ -83,8 +94,33 @@ const showPrice = picks.some((p) => p.price);
       font-family: var(--body); font-size: .8rem; font-weight: 600;
       color: var(--ink-3);
     }
-    .cmp td.action { padding-top: .7rem; white-space: normal; }
+    .cmp td.action { margin-top: auto; padding-top: .7rem; }
     .cmp td.action :global(.btn--buy) { width: 100%; }
     .cmp .jump { text-align: center; margin-top: .6rem; }
+  }
+  /* Tables with a GSM column have one more column, so they stack a little sooner. */
+  @container (max-width: 54rem) {
+    .compare--wide .table-scroll { overflow: visible; border: 0; background: none; }
+    .compare--wide .table-scroll table.cmp { display: block; width: 100%; min-width: 0; overflow: visible; background: none; }
+    .compare--wide .cmp thead {
+      position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    .compare--wide .cmp tbody { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+    .compare--wide .cmp tbody tr {
+      display: flex; flex-direction: column; padding: .9rem 1rem;
+      background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r);
+    }
+    .compare--wide .cmp tbody th[scope="row"], .compare--wide .cmp tbody td {
+      display: block; min-width: 0; width: 100%; padding: .35rem 0; border: 0; white-space: normal;
+    }
+    .compare--wide .cmp tbody th[scope="row"] { font-size: 1.02rem; padding-top: 0; }
+    .compare--wide .cmp tbody td[data-label]::before {
+      content: attr(data-label); display: block; margin-bottom: .15rem;
+      font-family: var(--body); font-size: .8rem; font-weight: 600;
+      color: var(--ink-3);
+    }
+    .compare--wide .cmp td.action { margin-top: auto; padding-top: .7rem; }
+    .compare--wide .cmp td.action :global(.btn--buy) { width: 100%; }
+    .compare--wide .cmp .jump { text-align: center; margin-top: .6rem; }
   }
 </style>
