@@ -6,6 +6,7 @@ import Rating from '../components/Rating.astro';
 import EntryCard from '../components/EntryCard.astro';
 import { entryImage } from '../lib/entry-image';
 import { site } from '../config/site';
+import vroomCover from '../assets/images/vroom/cover.jpg';
 
 const COLLECTIONS = ['guides', 'how-to', 'reviews', 'blog'] as const;
 const LABEL = { guides: 'Buying guide', 'how-to': 'How-to', reviews: 'Review', blog: 'Blog' };
@@ -280,6 +281,19 @@ const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric
     </section>
   )}
 
+  <section class="section promo-section" aria-labelledby="promo-heading">
+    <div class="wrap">
+      <div class="promo">
+        <Image src={vroomCover} alt="VROOM! coloring book cover" widths={[120, 180, 240]} sizes="7.5rem" format="webp" loading="lazy" />
+        <div>
+          <h2 id="promo-heading">Our coloring book for little drivers</h2>
+          <p>VROOM! has 32 big cars, trucks and motorcycles to color, made for kids ages 4–8.</p>
+          <a class="btn btn--ghost" href="/coloring-book/">See inside <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="trust">
     <div class="wrap">
       <ul>
@@ -485,6 +499,12 @@ const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric
   .ride-blurb { font-size: .92rem; color: var(--ink-2); }
   .ride-count { margin-top: auto; padding-top: .4rem; font-family: var(--mono); font-size: .76rem; color: var(--signal); }
   .rides a:hover .ride-name { color: var(--signal); }
+
+  .promo { display: flex; gap: 1.5rem; align-items: center; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); padding: 1.5rem; }
+  .promo img { width: 7.5rem; height: auto; flex: none; border-radius: var(--r-sm); border: 1px solid var(--rule); }
+  .promo h2 { margin: 0 0 .5rem; font-size: 1.4rem; }
+  .promo p { color: var(--ink-2); margin: 0 0 1rem; }
+  @media (max-width: 30rem) { .promo { flex-direction: column; align-items: flex-start; } }
 
   /* ---- trust bar ---- */
   .trust { border-block: 1px solid var(--rule); background: var(--paper-2); padding-block: 1.8rem; }

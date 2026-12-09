@@ -1,0 +1,168 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import DisclosureBanner from '../components/DisclosureBanner.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import { vroom } from '../data/books';
+import { site } from '../config/site';
+import cover from '../assets/images/vroom/cover.jpg';
+import monsterTruck from '../assets/images/vroom/03-monster-truck.png';
+import fireTruck from '../assets/images/vroom/05-fire-truck.png';
+import excavator from '../assets/images/vroom/18-excavator.png';
+import motorcycle from '../assets/images/vroom/09-motorcycle.png';
+import iceCream from '../assets/images/vroom/24-ice-cream-truck.png';
+import electricCar from '../assets/images/vroom/31-electric-car.png';
+
+const title = 'VROOM! Car, Truck & Motorcycle Coloring Book for Kids 4–8';
+const description =
+  'VROOM! is a coloring book with 32 big cars, trucks and motorcycles for kids ages 4–8. Thick lines, one picture per page. Paperback and hardcover.';
+
+const { asins } = vroom;
+const anyLive = Boolean(asins.paperback || asins.hardcover);
+
+const samples = [
+  { img: monsterTruck, name: 'Monster truck' },
+  { img: fireTruck, name: 'Fire truck' },
+  { img: motorcycle, name: 'Motorcycle' },
+  { img: excavator, name: 'Excavator' },
+  { img: iceCream, name: 'Ice cream truck' },
+  { img: electricCar, name: 'Electric car' },
+];
+
+const coverUrl = new URL(cover.src, site.url).href;
+const book = (format: 'Paperback' | 'Hardcover', pages: number) => ({
+  '@type': 'Book',
+  name: vroom.title,
+  bookFormat: `https://schema.org/${format}`,
+  numberOfPages: pages,
+  inLanguage: 'en',
+});
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Book',
+    name: vroom.title,
+    description,
+    author: { '@type': 'Organization', name: 'Moshakha' },
+    publisher: { '@type': 'Organization', name: 'Moshakha' },
+    image: coverUrl,
+    inLanguage: 'en',
+    audience: { '@type': 'PeopleAudience', suggestedMinAge: 4, suggestedMaxAge: 8 },
+    workExample: [book('Paperback', 70), book('Hardcover', 76)],
+  },
+];
+
+const buttons = [
+  { key: 'paperback', label: 'Paperback', asin: asins.paperback },
+  { key: 'hardcover', label: 'Hardcover', asin: asins.hardcover },
+] as const;
+---
+<BaseLayout title={title} description={description} canonical="/coloring-book" image={coverUrl} schema={schema}>
+  <div class="wrap section">
+    <Breadcrumbs items={[{ label: 'Kids\' Coloring Book', href: '/coloring-book/' }]} />
+    {anyLive && <DisclosureBanner />}
+    <h1 style="margin-top:1rem">{vroom.title}</h1>
+    <p class="sub">For kids ages 4–8 · 32 big vehicles to color</p>
+
+    <div class="hero">
+      <Image
+        class="cover"
+        src={cover}
+        alt="Front cover of VROOM! Cars, Trucks & Motorcycles Coloring Book"
+        widths={[360, 560, 720]}
+        sizes="(max-width: 46rem) 90vw, 28rem"
+        format="webp"
+        loading="eager"
+      />
+      <div class="info">
+        <p>
+          VROOM! is a coloring book for little vehicle fans. Every page has one big, bold
+          vehicle to color, from fire trucks and diggers to motorcycles and race cars.
+          It is made for kids ages 4–8 and for crayons, colored pencils and markers.
+        </p>
+        <ul>
+          <li>32 vehicles: sports cars, race cars, fire trucks, police cars, ambulances, diggers, bulldozers, tractors, cranes, motorcycles, dirt bikes, quad bikes and more</li>
+          <li>Thick lines and big spaces for little hands</li>
+          <li>Every picture on its own page with a blank back, so markers don't bleed through</li>
+          <li>A "This book belongs to" page and a color test page</li>
+        </ul>
+
+        <div class="buy">
+          {buttons.map((b) =>
+            b.asin ? (
+              <AffiliateButton
+                asin={b.asin}
+                label={`${b.label} on Amazon`}
+                productName={`VROOM! coloring book (${b.key})`}
+                position={`book-${b.key}`}
+              />
+            ) : (
+              <span class="pill">{b.label}: coming soon to Amazon</span>
+            )
+          )}
+        </div>
+        {!anyLive && <p class="note">The book is in Amazon's review and will be available shortly.</p>}
+        <p class="note">
+          Moshakha publishes this book, so we earn a royalty on every copy sold, plus an Amazon
+          Associates commission when you buy through these links. It is never placed in our gear rankings.
+        </p>
+      </div>
+    </div>
+
+    <h2>Formats</h2>
+    <div class="table-scroll">
+      <table class="formats">
+        <thead>
+          <tr><th>Format</th><th>Size</th><th>Pages</th><th>Cover</th></tr>
+        </thead>
+        <tbody>
+          {vroom.formats.map((f) => (
+            <tr>
+              <td>{f.name}</td>
+              <td>{f.size}</td>
+              <td>{f.pages}{f.note && <> ({f.note})</>}</td>
+              <td>{f.cover}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Inside the book</h2>
+    <ul class="gallery">
+      {samples.map((s) => (
+        <li>
+          <figure>
+            <Image src={s.img} alt={`${s.name} coloring page from VROOM!`} widths={[320, 480, 640]} sizes="(max-width: 46rem) 45vw, 20rem" format="webp" loading="lazy" />
+            <figcaption>{s.name}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .sub { color: var(--ink-2); margin-top: .5rem; }
+  .hero { display: grid; gap: 2rem; margin-block: 2rem 2.5rem; align-items: start; }
+  @media (min-width: 46rem) { .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; } }
+  .cover { width: 100%; height: auto; border-radius: var(--r-sm); border: 1px solid var(--rule); }
+  .info ul { padding-left: 1.2rem; margin-block: 1rem 1.5rem; display: grid; gap: .4rem; color: var(--ink-2); }
+  .buy { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .buy :global(.btn--buy) { width: auto; }
+  .pill {
+    display: inline-flex; align-items: center; padding: .7rem 1.2rem; border-radius: 999px;
+    background: var(--surface-2); color: var(--ink-3); border: 1px solid var(--rule); font-weight: 600;
+  }
+  .note { font-size: .88rem; color: var(--ink-2); margin-top: 1rem; }
+  h2 { margin-top: 2.5rem; margin-bottom: 1rem; }
+  .formats { width: 100%; border-collapse: collapse; }
+  .formats th, .formats td { text-align: left; padding: .7rem .8rem; border-bottom: 1px solid var(--rule); }
+  .formats th { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; color: var(--ink-3); }
+  .gallery { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  @media (min-width: 46rem) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+  .gallery figure { margin: 0; border: 1px solid var(--rule); border-radius: var(--r-sm); overflow: hidden; background: #fff; }
+  .gallery img { width: 100%; height: auto; display: block; }
+  .gallery figcaption { padding: .5rem .7rem; font-size: .88rem; color: var(--ink-2); background: var(--surface); border-top: 1px solid var(--rule); }
+</style>
