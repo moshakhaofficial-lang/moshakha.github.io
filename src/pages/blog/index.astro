@@ -27,6 +27,7 @@ const schema = [{
     <p class="lede">Short, practical answers to the car, motorcycle and cycling gear questions people actually ask.</p>
 
     {entries.length > 0 ? (
+      <h2 class="sr-only">All posts</h2>
       <div class="grid grid--3" style="margin-top:2rem">
         {entries.map((entry) => (
           <EntryCard

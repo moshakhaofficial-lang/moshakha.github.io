@@ -1,5 +1,5 @@
 ---
-import { bounties } from '../config/site';
+import { bounties, isGiftSeason } from '../config/site';
 
 export interface Props {
   keys: string[];
@@ -9,9 +9,8 @@ export interface Props {
 
 const { keys, compact = false } = Astro.props;
 // The Prime offer is worded around Christmas shipping, so it only appears on
-// pages built in November and December; the next rebuild after that drops it.
-const month = new Date().getMonth();
-const inSeason = (k: string) => k !== 'prime' || month === 10 || month === 11;
+// pages built during gift season; the next rebuild after that drops it.
+const inSeason = (k: string) => k !== 'prime' || isGiftSeason();
 const offers = keys
   .filter(inSeason)
   .flatMap((k) => (k in bounties ? [{ key: k, ...bounties[k as keyof typeof bounties] }] : []));
@@ -61,7 +60,7 @@ const category = Astro.url.pathname.split('/').filter(Boolean)[0] ?? 'other';
     display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
   }
   .bounties--compact .btn--link {
-    width: auto; min-height: 0; padding: 0; border: 0; background: none; border-radius: 0;
+    width: auto; min-height: 2.75rem; padding: .65rem 0; margin-block: -.3rem -.65rem; border: 0; background: none; border-radius: 0;
     font-family: var(--body); font-weight: 650; font-size: .88rem; color: var(--signal); justify-content: flex-start;
   }
   .bounties--compact .btn--link:hover { color: var(--signal-dark); text-decoration: underline; }

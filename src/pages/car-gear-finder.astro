@@ -151,7 +151,7 @@ const dataJson = JSON.stringify(results);
 
       <form id="finder-form" class="finder-form" method="get" action="/car-gear-finder/">
         <div class="quiz-top" id="quiz-top">
-          <p class="quiz-step-label" id="quiz-step-label">Step 1 of 3</p>
+          <p class="quiz-step-label" id="quiz-step-label">Step 1</p>
           <div class="quiz-bar" aria-hidden="true"><i id="quiz-bar-fill"></i></div>
         </div>
 
@@ -261,8 +261,26 @@ const dataJson = JSON.stringify(results);
   const summaryEl = document.getElementById('results-summary') as HTMLElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function starString(rating: number): string {
-    return '★'.repeat(Math.round(rating)) + '☆'.repeat(5 - Math.round(rating));
+  // Same half-star rounding and markup as components/Rating.astro.
+  function ratingEl(value: number): HTMLElement {
+    const rounded = Math.round(value * 2) / 2;
+    const el = document.createElement('span');
+    el.className = 'finder-rating';
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', `${value} out of 5`);
+    const stars = document.createElement('span');
+    stars.className = 'finder-stars';
+    stars.setAttribute('aria-hidden', 'true');
+    for (let i = 1; i <= 5; i++) {
+      const star = document.createElement('span');
+      star.className = rounded >= i ? 'star full' : rounded === i - 0.5 ? 'star half' : 'star';
+      star.textContent = '★';
+      stars.appendChild(star);
+    }
+    const num = document.createElement('b');
+    num.textContent = value.toFixed(1);
+    el.append(stars, num);
+    return el;
   }
 
   const radios = (name: string) => Array.from(form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`));
@@ -289,10 +307,13 @@ const dataJson = JSON.stringify(results);
     return steps;
   }
 
+  const PAGE_SIZE = 6;
+
   function render() {
     const goalId = val('goal');
     const size = val('size');
-    const budget = val('budget');
+    // A budget left over from another goal must not filter one that never asks for it.
+    const budget = stepsFor(goalId).includes('budget') ? val('budget') : 'any';
     const sort = val('sort');
 
     const goal = goals.find((g) => g.id === goalId);
@@ -301,7 +322,7 @@ const dataJson = JSON.stringify(results);
 
     let picks = goal.picks.filter(
       (p) => (size === 'any' || p.size === 'any' || p.size === size) &&
-             (budget === 'any' || p.budget === 'any' || p.budget === budget),
+             (budget === 'any' || p.budget === budget),
     );
     // Same fix as budgetTier() at build time: match the first $-prefixed
     // number specifically rather than stripping all non-digits, which
@@ -320,14 +341,6 @@ const dataJson = JSON.stringify(results);
     heading.tabIndex = -1;
     heading.textContent = goal.label;
     resultsEl.appendChild(heading);
-
-    if (picks.length === 0 && goal.fallback.length === 0) {
-      const p = document.createElement('p');
-      p.className = 'finder-empty';
-      p.textContent = 'No picks match that combination — try widening the budget or vehicle size.';
-      resultsEl.appendChild(p);
-      return;
-    }
 
     if (goal.fallback.length > 0) {
       const note = document.createElement('p');
@@ -354,16 +367,30 @@ const dataJson = JSON.stringify(results);
     if (picks.length === 0) {
       const p = document.createElement('p');
       p.className = 'finder-empty';
-      p.textContent = 'No picks match that combination — try widening the budget or vehicle size.';
+      p.textContent = budget === 'any'
+        ? 'No picks match that combination — try widening the vehicle size.'
+        : 'No picks with a listed price fall in that range.';
       resultsEl.appendChild(p);
+      if (budget !== 'any') {
+        const all = document.createElement('button');
+        all.type = 'button';
+        all.className = 'btn btn--ghost';
+        all.textContent = 'Show all budgets';
+        all.addEventListener('click', () => {
+          setVal('budget', 'any');
+          showResults({ push: false });
+        });
+        resultsEl.appendChild(all);
+      }
       return;
     }
 
     const grid = document.createElement('div');
     grid.className = 'finder-grid';
-    for (const pick of picks.slice(0, 6)) {
+    for (const [i, pick] of picks.entries()) {
       const card = document.createElement('article');
       card.className = 'finder-card';
+      card.hidden = i >= PAGE_SIZE;
 
       const award = document.createElement('p');
       award.className = 'finder-award';
@@ -374,10 +401,7 @@ const dataJson = JSON.stringify(results);
 
       const meta = document.createElement('p');
       meta.className = 'finder-meta';
-      const stars = document.createElement('span');
-      stars.className = 'finder-stars';
-      stars.textContent = `${starString(pick.rating)} ${pick.rating.toFixed(1)}`;
-      meta.appendChild(stars);
+      meta.appendChild(ratingEl(pick.rating));
       if (pick.price) {
         const chip = document.createElement('span');
         chip.className = 'chip';
@@ -419,6 +443,27 @@ const dataJson = JSON.stringify(results);
       grid.appendChild(card);
     }
     resultsEl.appendChild(grid);
+
+    if (picks.length > PAGE_SIZE) {
+      const row = document.createElement('div');
+      row.className = 'finder-more';
+      const count = document.createElement('p');
+      count.textContent = `Showing ${PAGE_SIZE} of ${picks.length}`;
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'btn btn--ghost';
+      more.textContent = 'Show more';
+      more.addEventListener('click', () => {
+        const rest = Array.from(grid.querySelectorAll<HTMLElement>('.finder-card[hidden]'));
+        rest.forEach((c) => (c.hidden = false));
+        count.textContent = `Showing all ${picks.length}`;
+        more.remove();
+        rest[0].tabIndex = -1;
+        rest[0].focus();
+      });
+      row.append(count, more);
+      resultsEl.appendChild(row);
+    }
   }
 
   /* ---------- quiz state, URL and navigation ---------- */
@@ -453,10 +498,12 @@ const dataJson = JSON.stringify(results);
     if (view === 'results') return;
     const idx = steps.indexOf(view);
     const total = Math.max(steps.length, 1);
-    stepLabel.textContent = `Step ${idx + 1} of ${total}`;
-    barFill.style.width = `${((idx + 1) / total) * 100}%`;
+    // Until a goal is chosen the number of steps is unknown, so don't claim one.
+    const chosen = !!val('goal');
+    stepLabel.textContent = chosen ? `Step ${idx + 1} of ${total}` : 'Step 1';
+    barFill.style.width = chosen ? `${((idx + 1) / total) * 100}%` : '33%';
     btnBack.hidden = idx <= 0;
-    const last = idx >= steps.length - 1;
+    const last = chosen && idx >= steps.length - 1;
     btnNext.textContent = last ? 'See my picks' : 'Next';
     btnNext.disabled = view === 'goal' && !val('goal');
   }
@@ -665,9 +712,11 @@ const dataJson = JSON.stringify(results);
   .nojs ul { list-style: none; padding: 0; margin-top: .6rem; display: grid; gap: .5rem; }
   .finder-heading { margin-bottom: 1.2rem; }
   .finder-note { color: var(--ink-2); margin-bottom: 1rem; }
-  .finder-empty { color: var(--ink-3); padding: 2rem 0; }
+  .finder-empty { color: var(--ink-3); padding: 2rem 0 1rem; }
 
   .finder-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .finder-card[hidden] { display: none !important; }
+  .finder-more { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1.2rem; color: var(--ink-2); }
   .finder-card {
     border: 1px solid var(--rule); border-radius: var(--r); padding: 1.4rem;
     display: flex; flex-direction: column; gap: .6rem;
@@ -679,7 +728,12 @@ const dataJson = JSON.stringify(results);
   }
   .finder-card h3 { font-size: 1.15rem; margin: 0; }
   .finder-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; font-size: .92rem; color: var(--ink-2); }
-  .finder-stars { color: var(--signal); font-weight: 600; }
+  .finder-rating { display: inline-flex; align-items: center; gap: .45rem; }
+  .finder-rating b { font-family: var(--mono); font-weight: 500; font-size: .82rem; color: var(--ink); }
+  .finder-stars { display: inline-flex; letter-spacing: .05em; }
+  .finder-stars .star { color: var(--rule); }
+  .finder-stars .star.full { color: var(--signal); }
+  .finder-stars .star.half { background: linear-gradient(90deg, var(--signal) 50%, var(--rule) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .finder-bestfor { font-size: .95rem; color: var(--ink-2); }
   .finder-source { font-size: .9rem; }
   .finder-card .btn--buy { margin-top: .4rem; }

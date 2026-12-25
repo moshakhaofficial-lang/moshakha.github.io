@@ -43,7 +43,7 @@ const { pick } = Astro.props;
   {pick.skipIf && <p class="skip-if"><strong>Skip if:</strong> {pick.skipIf}</p>}
   <p class="pick-summary">{pick.summary}</p>
 
-  <ProsCons pros={pick.pros} cons={pick.cons} />
+  <ProsCons pros={pick.pros} cons={pick.cons} level={4} />
 
   <AffiliateButton asin={pick.asin} productName={`${pick.brand} ${pick.name}`} position={`pick-${pick.rank}`} />
 </article>

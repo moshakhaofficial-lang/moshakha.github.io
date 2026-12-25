@@ -246,6 +246,14 @@ a:hover { color: var(--signal-dark); }
 }
 .menu-panel a:hover { background: var(--surface-2); color: var(--ink); }
 .menu-panel a[aria-current="page"] { background: var(--signal); color: #140a05; }
+/* Narrowest phones: tighten the header row so the menu button stays on screen. */
+@media (max-width: 23.375rem) {
+  .site-header .wrap { padding-inline: .75rem; gap: .4rem; }
+  .brand { gap: .4rem; }
+  .brand span { font-size: .92rem; letter-spacing: .02em; }
+  .pill { padding-inline: .7rem; }
+  .bar-actions { gap: .4rem; }
+}
 @media (min-width: 58rem) {
   .site-nav--desktop { display: block; }
   .bar-actions { display: none; }
@@ -270,7 +278,7 @@ a:hover { color: var(--signal-dark); }
 .btn--buy:hover { background: var(--signal-dark); color: #140a05; box-shadow: 0 8px 30px -6px var(--signal-glow); transform: translateY(-1px); }
 .btn--ghost { border-color: var(--rule-hard); color: var(--ink); background: transparent; }
 .btn--ghost:hover { border-color: var(--ink-2); background: var(--surface-2); color: var(--ink); }
-.btn[aria-disabled="true"] { background: var(--surface-2); color: var(--ink-3); border-color: var(--rule); cursor: not-allowed; }
+.btn:disabled, .btn[aria-disabled="true"] { background: var(--surface-2); color: var(--ink-3); border-color: var(--rule); box-shadow: none; transform: none; cursor: not-allowed; }
 
 /* ---------- Cards ---------- */
 .grid { display: grid; gap: 1.15rem; }
@@ -372,7 +380,7 @@ a:hover { color: var(--signal-dark); }
   padding-block: 3rem 1.6rem; margin-top: 4rem;
 }
 .footer-grid { display: grid; gap: 1.7rem; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); }
-.site-footer h4 {
+.site-footer h2 {
   font-family: var(--body); font-weight: 750; font-size: 1rem;
   letter-spacing: -.01em; color: var(--ink);
   margin-bottom: .75rem;

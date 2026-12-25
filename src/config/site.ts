@@ -57,6 +57,13 @@ export const nav = [
 export const AFFILIATE_DISCLOSURE =
   'Moshakha is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you.';
 
+/**
+ * Christmas-ordering content shows only on pages built from 1 November to
+ * 24 December, so any later rebuild drops it until next year.
+ */
+export const isGiftSeason = (d = new Date()) =>
+  d.getMonth() === 10 || (d.getMonth() === 11 && d.getDate() <= 24);
+
 const bountyHref = (landing: string) =>
   monetization.amazonTrackingId ? `${landing}?tag=${monetization.amazonTrackingId}` : landing;
 

@@ -128,6 +128,8 @@ const schema = [
       ))}
     </div>
 
+    <p class="sr-only" id="copy-live" role="status"></p>
+
     <footer class="dl-foot">
       <h2>Using a lot of them?</h2>
       <p>
@@ -146,19 +148,26 @@ const schema = [
     document.addEventListener('click', async (e) => {
       const btn = e.target.closest('button[data-copy]');
       if (!btn) return;
-      const original = btn.textContent;
+      // Remember the real label once, so a second click can't capture "Copied".
+      const original = (btn.dataset.original ||= btn.textContent.trim());
+      const live = document.getElementById('copy-live');
+      clearTimeout(btn.resetTimer);
+      live.textContent = '';
       try {
         await navigator.clipboard.writeText(btn.dataset.copy);
         btn.textContent = 'Copied';
+        live.textContent = `${btn.dataset.label} copied`;
       } catch {
-        btn.textContent = 'Press Ctrl+C';
+        btn.textContent = 'Copy manually';
+        live.textContent = 'Copy failed. The text is selected, so copy it manually.';
         const ta = document.createElement('textarea');
         ta.value = btn.dataset.copy;
         document.body.appendChild(ta);
         ta.select();
         setTimeout(() => ta.remove(), 4000);
       }
-      setTimeout(() => { btn.textContent = original; }, 1800);
+      clearTimeout(btn.resetTimer);
+      btn.resetTimer = setTimeout(() => { btn.textContent = original; }, 1800);
     });
   </script>
 
@@ -218,6 +227,7 @@ const schema = [
       letter-spacing: .06em;
       text-transform: uppercase;
       padding: .45rem .8rem;
+      min-height: 2.75rem;
       border-radius: 999px;
       border: 1px solid var(--signal);
       background: var(--signal);

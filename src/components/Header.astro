@@ -50,3 +50,19 @@ const finder = nav.find((n) => n.href === '/car-gear-finder/')!;
     </div>
   </div>
 </header>
+
+<script>
+  // Close the phone menu on Escape or on a tap outside it. The tap is not
+  // cancelled, so whatever was tapped still works.
+  const menu = document.querySelector<HTMLDetailsElement>('.site-header .menu');
+  if (menu) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+  }
+</script>

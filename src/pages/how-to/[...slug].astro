@@ -59,7 +59,7 @@ const schema = [
   related={d.related}
   currentId={`how-to/${entry.id}`}
   hasAffiliateLinks={!!rec || (entry.body ?? "").includes("<AffiliateButton")}
-  headings={headings}
+  headings={d.steps.length > 0 ? [{ depth: 2, slug: 'step-by-step', text: 'Step by step' }, ...headings] : headings}
   sidebarPick={rec?.pick}
   bounties={d.bounties}
 >
@@ -75,6 +75,16 @@ const schema = [
       <h2>What you'll need</h2>
       <ul>{d.supplies.map((s) => <li>{s}</li>)}</ul>
     </aside>
+  )}
+  {d.steps.length > 0 && (
+    <section class="steps">
+      <h2 id="step-by-step">Step by step</h2>
+      <ol>
+        {d.steps.map((s) => (
+          <li><strong>{s.name}</strong><p>{s.text}</p></li>
+        ))}
+      </ol>
+    </section>
   )}
   <Content />
   {rec && <RecommendedProduct slot="after-prose" pick={rec.pick} guideHref={rec.guideHref} guideTitle={rec.guideTitle} />}
@@ -95,4 +105,8 @@ const schema = [
   .supplies { background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r); padding: 1.4rem 1.5rem; }
   .supplies h2 { margin-top: 0; font-size: 1.15rem; }
   .supplies ul { margin-top: .7rem; }
+  .steps ol { margin-top: 1.1rem; }
+  .steps li + li { margin-top: 1.1rem; }
+  .steps strong { display: block; }
+  .steps p { margin-top: .25rem; }
 </style>

@@ -27,6 +27,7 @@ const schema = [{
     <p class="lede">Step-by-step car, motorcycle and bike care — wash, dry, protect and maintain without damaging anything.</p>
 
     {entries.length > 0 ? (
+      <h2 class="sr-only">All how-to guides</h2>
       <div class="grid grid--3" style="margin-top:2rem">
         {entries.map((entry) => (
           <EntryCard

@@ -67,7 +67,7 @@ const showPrice = picks.some((p) => p.price);
     padding: .25rem .7rem; border-radius: .9rem;
   }
   .action { white-space: nowrap; }
-  .jump { display: block; margin-top: .45rem; font-weight: 600; font-size: .85rem; white-space: nowrap; }
+  .jump { display: block; padding-block: .7rem; margin-bottom: -.7rem; font-weight: 600; font-size: .85rem; white-space: nowrap; }
 
   /* Stacked cards whenever the table doesn't have room for its columns —
      decided by the width of the table's own container, not the screen, so it
@@ -96,7 +96,7 @@ const showPrice = picks.some((p) => p.price);
     }
     .cmp td.action { margin-top: auto; padding-top: .7rem; }
     .cmp td.action :global(.btn--buy) { width: 100%; }
-    .cmp .jump { text-align: center; margin-top: .6rem; }
+    .cmp .jump { text-align: center; }
   }
   /* Tables with a GSM column have one more column, so they stack a little sooner. */
   @container (max-width: 54rem) {
@@ -121,6 +121,6 @@ const showPrice = picks.some((p) => p.price);
     }
     .compare--wide .cmp td.action { margin-top: auto; padding-top: .7rem; }
     .compare--wide .cmp td.action :global(.btn--buy) { width: 100%; }
-    .compare--wide .cmp .jump { text-align: center; margin-top: .6rem; }
+    .compare--wide .cmp .jump { text-align: center; }
   }
 </style>

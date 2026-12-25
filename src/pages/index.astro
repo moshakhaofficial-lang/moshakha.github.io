@@ -5,7 +5,7 @@ import { Image } from 'astro:assets';
 import Rating from '../components/Rating.astro';
 import EntryCard from '../components/EntryCard.astro';
 import { entryImage } from '../lib/entry-image';
-import { site } from '../config/site';
+import { site, isGiftSeason } from '../config/site';
 import vroomCover from '../assets/images/vroom/cover.jpg';
 
 const COLLECTIONS = ['guides', 'how-to', 'reviews', 'blog'] as const;
@@ -36,8 +36,8 @@ const FEATURED = [
 const featured = FEATURED.map((r) => byRef.get(r)).filter(Boolean);
 
 /**
- * Seasonal gift guides. The section shows only for pages built between
- * 1 November and 31 December, so a rebuild in January drops it automatically.
+ * Seasonal gift guides. The section shows only during gift season (see
+ * isGiftSeason), so a rebuild after Christmas drops it automatically.
  * Gift guides reuse picks from the category guides, so they are kept out of
  * "Top picks right now" to avoid the same product appearing twice.
  */
@@ -52,8 +52,7 @@ const GIFT_GUIDES = [
   'guides/gifts-for-cyclists',
   'guides/gifts-for-motorcycle-riders',
 ];
-const buildMonth = new Date().getMonth();
-const giftSeason = buildMonth === 10 || buildMonth === 11;
+const giftSeason = isGiftSeason();
 const gifts = GIFT_GUIDES.map((r) => byRef.get(r)).filter(Boolean);
 
 const latest = [...all]

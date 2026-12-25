@@ -17,11 +17,13 @@ export interface Props {
   compact?: boolean;
 }
 const { href, title, description, label, image = null, date, rating, reveal = false, compact = false } = Astro.props;
+// 16:9 artwork (our diagrams) is shown whole: cropping it to 16:10 cuts its titles.
+const wide = !!image && image.src.width / image.src.height > 1.7;
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 ---
 <article class:list={['ecard', { reveal, compact }]}>
   {image && (
-    <div class="ecard-img">
+    <div class:list={['ecard-img', { wide }]}>
       <Image
         src={image.src}
         alt={image.alt}
@@ -63,6 +65,8 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
     transition: transform .4s ease;
   }
   .ecard:hover .ecard-img :global(img) { transform: scale(1.04); }
+  .ecard-img.wide :global(img) { object-fit: contain; }
+  .ecard:hover .ecard-img.wide :global(img) { transform: none; }
   .ecard-body { padding: 1.15rem 1.3rem 1.35rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
   .ecard-label { font-weight: 650; font-size: .85rem; color: var(--signal); margin: 0; }
   .ecard h3 { font-size: 1.15rem; margin: 0; letter-spacing: -.02em; line-height: 1.2; }

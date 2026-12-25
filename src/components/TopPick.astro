@@ -57,13 +57,13 @@ const { pick, total, others = [] } = Astro.props;
 
 <style>
   .top-pick {
-    display: grid; gap: 1.1rem; margin-block: 1.75rem;
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; margin-block: 1.75rem;
     padding: 1.4rem; border: 2px solid var(--signal); border-radius: 24px;
     background: linear-gradient(180deg, var(--surface-2), var(--surface));
     box-shadow: 0 24px 60px -30px var(--signal-glow);
   }
   .top-pick img { border-radius: var(--r); background: var(--paper-2); width: 100%; }
-  .top-pick h2 { margin: .3rem 0 .6rem; font-size: 1.35rem; }
+  .top-pick h2 { margin: .3rem 0 .6rem; padding-top: 0; border-top: 0; font-size: 1.35rem; }
   .tp-meta { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
   .best-for { color: var(--ink-2); margin: .8rem 0; }
   .all { margin: .8rem 0 0; font-size: .95rem; }
@@ -71,10 +71,11 @@ const { pick, total, others = [] } = Astro.props;
   .also-title { font-weight: 750; font-size: .95rem; margin-bottom: .6rem; }
   .also-list {
     list-style: none; padding: 0; display: flex; gap: .6rem; overflow-x: auto;
-    scroll-snap-type: x proximity; margin-inline: -1.4rem; padding-inline: 1.4rem; padding-bottom: .4rem;
+    scroll-snap-type: x proximity; margin-inline: -1.4rem; padding-inline: 1.4rem; scroll-padding-inline: 1.4rem; padding-bottom: .4rem;
     scrollbar-width: thin;
   }
   .also-list li { flex: none; scroll-snap-align: start; }
+  .also-list li + li { margin-top: 0; }
   .also-list a {
     display: flex; flex-direction: column; gap: .1rem; min-height: 3.25rem; justify-content: center;
     padding: .55rem 1rem; border: 1px solid var(--rule-hard); border-radius: 16px;
@@ -84,7 +85,7 @@ const { pick, total, others = [] } = Astro.props;
   .also-list a:hover { border-color: var(--signal); background: var(--signal-tint); }
   .also-award { font-size: .8rem; font-weight: 650; color: var(--signal); }
   .also-name { font-size: .92rem; font-weight: 650; line-height: 1.25; }
-  @media (min-width: 40rem) { .also-list { margin-inline: 0; padding-inline: 0; flex-wrap: wrap; overflow: visible; } }
+  @media (min-width: 40rem) { .also-list { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; flex-wrap: wrap; overflow: visible; } }
   @media (min-width: 40rem) {
     .top-pick:has(img) { grid-template-columns: 15rem 1fr; align-items: center; }
   }

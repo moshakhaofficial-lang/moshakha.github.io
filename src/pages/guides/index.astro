@@ -20,13 +20,14 @@ const schema = [{
   ],
 }];
 ---
-<BaseLayout title="Buying Guides" description="Ranked, independently researched best-of guides for car cleaning and detailing gear." canonical="/guides" schema={schema}>
+<BaseLayout title="Buying Guides" description="Ranked, independently researched best-of guides for car, cycling and motorcycle gear." canonical="/guides" schema={schema}>
   <div class="wrap section">
     <Breadcrumbs items={[{ label: 'Buying Guides', href: '/guides' }]} />
     <h1 style="margin-top:1rem">Buying Guides</h1>
-    <p class="lede">Ranked, independently researched best-of guides for car cleaning and detailing gear.</p>
+    <p class="lede">Ranked, independently researched best-of guides for car, cycling and motorcycle gear.</p>
 
     {entries.length > 0 ? (
+      <h2 class="sr-only">All buying guides</h2>
       <div class="grid grid--3" style="margin-top:2rem">
         {entries.map((entry) => (
           <EntryCard

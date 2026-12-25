@@ -27,6 +27,7 @@ const schema = [{
     <p class="lede">In-depth single-product reviews covering real strengths, real weaknesses and who each product suits.</p>
 
     {entries.length > 0 ? (
+      <h2 class="sr-only">All reviews</h2>
       <div class="grid grid--3" style="margin-top:2rem">
         {entries.map((entry) => (
           <EntryCard
