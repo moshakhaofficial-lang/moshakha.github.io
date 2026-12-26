@@ -71,10 +71,6 @@ const fullTitle = title.includes(site.name) || branded.length > 60 ? title : bra
   <meta name="google-site-verification" content={analytics.searchConsoleVerification} />
 )}
 
-{analytics.pinterestVerification && (
-  <meta name="p:domain_verify" content={analytics.pinterestVerification} />
-)}
-
 {schema.map((s) => (
   <script type="application/ld+json" set:html={JSON.stringify(s)} />
 ))}
